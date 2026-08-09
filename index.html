@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS — Intelligent Calculator Suite</title>
+   <link rel="stylesheet" href="style/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+
+    <!-- ==========================================
+LOADING SCREEN
+========================================== -->
+    <div id="ls-overlay">
+        <canvas id="neural-bg"></canvas>
+        <div class="ls-bg-vignette"></div>
+        <!-- Subtle Grid Background -->
+        <div class="ls-grid-bg"></div>
+
+        <!-- Scanline -->
+        <div class="ls-scanline"></div>
+        <div class="ls-hud-corner top-left">
+            <div class="hud-dot"></div>
+        </div>
+        <div class="ls-hud-corner top-right">
+            <div class="hud-dot"></div>
+        </div>
+        <div class="ls-hud-corner bottom-left">
+            <div class="hud-dot"></div>
+        </div>
+        <div class="ls-hud-corner bottom-right">
+            <div class="hud-dot"></div>
+        </div>
+        <div id="ls-hex-grid"></div>
+        <div class="ls-content">
+    <div class="atom-2d-container">
+    <svg class="atom-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Orbit lingkaran (statis) -->
+        <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="65" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+        <!-- Nucleus: proton (BIRU) + neutron (PUTIH) -->
+        <g class="nucleus-cluster">
+            <circle class="proton"  cx="100"   cy="100"   r="4.5"/>
+            <circle class="neutron" cx="107.5" cy="100"   r="4.5"/>
+            <circle class="proton"  cx="103.8" cy="106.5" r="4.5"/>
+            <circle class="neutron" cx="96.2"  cy="106.5" r="4.5"/>
+            <circle class="proton"  cx="92.5"  cy="100"   r="4.5"/>
+            <circle class="neutron" cx="96.2"  cy="93.5"  r="4.5"/>
+            <circle class="proton"  cx="103.8" cy="93.5"  r="4.5"/>
+            <circle class="neutron" cx="112.1" cy="107"   r="4.5"/>
+            <circle class="proton"  cx="100"   cy="114"   r="4.5"/>
+            <circle class="neutron" cx="87.9"  cy="107"   r="4.5"/>
+            <circle class="proton"  cx="87.9"  cy="93"    r="4.5"/>
+            <circle class="neutron" cx="100"   cy="86"    r="4.5"/>
+            <circle class="proton"  cx="112.1" cy="93"    r="4.5"/>
+        </g>
+
+        <!-- Elektron KUNING berputar melingkar -->
+        <circle class="electron" r="4">
+            <animateMotion dur="6s" repeatCount="indefinite"
+                path="M 145,100 A 45,45 0 1,1 55,100 A 45,45 0 1,1 145,100"/>
+        </circle>
+        <circle class="electron" r="4">
+            <animateMotion dur="9s" repeatCount="indefinite" begin="-3s"
+                path="M 165,100 A 65,65 0 1,1 35,100 A 65,65 0 1,1 165,100"/>
+        </circle>
+        <circle class="electron" r="4">
+            <animateMotion dur="12s" repeatCount="indefinite" begin="-6s"
+                path="M 185,100 A 85,85 0 1,1 15,100 A 85,85 0 1,1 185,100"/>
+        </circle>
+    </svg>
+</div>
+
+            <!-- Pulse Rings (di dalam .atom-2d-container, setelah .atom-svg) -->
+            <div class="pulse-ring ring-1"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="pulse-ring ring-3"></div>
+            <!-- Status Text Cycling -->
+            <div class="ls-status-container">
+                <span class="ls-status-text st-1">INITIALIZING CORE...</span>
+                <span class="ls-status-text st-2">LOADING MODULES...</span>
+                <span class="ls-status-text st-3">CALIBRATING SYSTEMS...</span>
+                <span class="ls-status-text st-4">SYSTEM READY</span>
+            </div>
+
+            <!-- Loading Progress Bar -->
+            <div class="ls-progress-track">
+                <div class="ls-progress-fill"></div>
+            </div>
+
+            <!-- Loading Percentage -->
+            <div class="ls-percentage">0%</div>
+            <button id="ls-btn">ENTER SYSTEM</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+MAIN APP
+========================================== -->
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">J</div>
+                <div class="logo-text">
+                    <h1>JARVIS</h1>
+                    <span class="logo-sub">Intelligent Calculator Suite</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="back-to-menu-btn" class="back-btn hidden" onclick="goHome()" title="Kembali ke Menu Utama">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Kembali</span>
+                </button>
+                <button class="icon-btn" onclick="toggleCommandPalette()" title="Command Palette (Ctrl+K)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="toggleHistory()" title="Riwayat (H)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="showDashboard()" title="Dashboard (D)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                </button>
+                <button class="mode-toggle" onclick="toggleMode()">
+                    <span id="mode-icon"></span>
+                    <span id="mode-text">Cepat</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- MAIN MENU -->
+            <div id="main-menu">
+                <div class="section-intro">
+                    <h2>Pilih Kalkulator</h2>
+                    <p>Solusi instan untuk 15+ kebutuhan matematika & sains.</p>
+                </div>
+
+                <div id="favorites-section" class="favorites-section hidden">
+                    <h3>⭐ Favorit</h3>
+                    <div id="favorites-grid" class="menu-grid"></div>
+                </div>
+
+                <div id="menu-grid" class="menu-grid"></div>
+            </div>
+
+            <!-- CONTENT AREA -->
+            <div id="content-area" class="hidden">
+                <div class="calc-layout">
+                    <div class="calc-psnel input-panel">
+                        <div class="panel-header">
+                            <button class="btn-back" onclick="goHome()">← Kembali</button>
+                            <h2 id="section-title">Judul Fitur</h2>
+                        </div>
+                        <div class="input-container" id="dynamic-inputs"></div>
+                    </div>
+
+                    <div id="middle-panel" class="calc-panel middle-panel hidden">
+                        <div id="svg-shape-container" class="shape-container"></div>
+                        <div id="three-container" class="three-container hidden">
+                            <button class="fullscreen-btn" onclick="toggleFullscreen3D()" title="Fullscreen">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="15 3 21 3 21 9" />
+                                    <polyline points="9 21 3 21 3 15" />
+                                    <line x1="21" y1="3" x2="14" y2="10" />
+                                    <line x1="3" y1="21" x2="10" y2="14" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="chart-container" class="chart-container hidden">
+                            <canvas id="statsChart"></canvas>
+                        </div>
+                        <div class="shape-label" id="shape-label">—Pilih bangun</div>
+                        <div class="shape-dims" id="shape-dims"></div>
+                        <div class="shape-dims" id="shape-hint"
+                            style="color:var(--text-muted);font-size:11px;margin-top:4px;"></div>
+                    </div>
+                    <div class="calc-panel result-panel">
+                        <div class="result-header">
+                            <span class="result-label">HASIL</span>
+                            <div class="result-actions">
+                                <button class="copy-btn" onclick="copyResult()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    <span id="copy-text">Salin</span>
+                                </button>
+                                <button class="export-btn" onclick="toggleExportMenu()">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="result-content">
+                            <div class="result-value" id="result-value">—</div>
+                        </div>
+                        <div id="step-by-step" class="step-by-step hidden">
+                            <div class="step-header">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                                Langkah Pengerjaan
+                            </div>
+                            <div class="steps-content" id="steps-content"></div>
+                        </div>
+                        <div class="result-footer">
+                            <span>Jarvis Engine</span>
+                            <span>•</span>
+                            <span>v3.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==========================================
+CURRENCY MATTERS DASHBOARD - COMPLETE STRUCTURE
+========================================== -->
+            <div id="currency-matters-dashboard" class="hidden">
+                <!-- HEADER -->
+                <div class="currency-header">
+                    <button class="back-btn" onclick="goHome()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Kembali</span>
+                    </button>
+                    <div class="currency-logo">
+                        <div class="currency-logo-icon">[$]</div>
+                        <div class="currency-logo-text">
+                            <h1>CURRENCY MATTERS</h1>
+                            <span>Live Exchange Rates</span>
+                        </div>
+                    </div>
+                    <nav class="currency-nav">
+                        <a href="#" class="currency-nav-item active">Live Rates</a>
+                        <a href="#" class="currency-nav-item">Historical Data</a>
+                        <a href="#" class="currency-nav-item">Converters</a>
+                        <a href="#" class="currency-nav-item">API & Tools</a>
+                    </nav>
+                    <div class="currency-search">
+                        <input type="text" placeholder="🔍 Search currencies..." id="currency-global-search">
+                    </div>
+                </div>
+
+                <!-- MAIN LAYOUT (2 COLUMNS) -->
+                <div class="currency-main-layout">
+                    <!-- LEFT COLUMN: MAIN CONTENT -->
+                    <div class="currency-main-content">
+
+                        <!-- CONVERTER CARD -->
+                        <div class="currency-card">
+                            <div class="currency-card-header">
+                                <h2>💱 Currency Converter</h2>
+                                <span class="currency-updated" id="currency-updated-time">Updated: --</span>
+                            </div>
+                            <div class="currency-converter-body">
+                                <div class="currency-converter-row">
+                                    <div class="currency-input-group">
+                                        <label>Convert from</label>
+                                        <select id="currency-from" class="currency-select" onchange="convertCurrency()">
+                                            <option value="USD">🇺🇸 USD</option>
+                                            <option value="EUR">🇪🇺 EUR</option>
+                                            <option value="GBP">🇬🇧 GBP</option>
+                                            <option value="JPY">🇯🇵 JPY</option>
+                                            <option value="SGD">🇸🇬 SGD</option>
+                                            <option value="IDR" selected>🇮🇩 IDR</option>
+                                        </select>
+                                    </div>
+                                    <div class="currency-input-group">
+                                        <label>Amount</label>
+                                        <input type="number" id="currency-amount" class="currency-input" value="1000"
+                                            oninput="convertCurrency()">
+                                    </div>
+                                </div>
+
+                                <div class="currency-swap-container">
+                                    <button class="currency-swap-btn" onclick="swapCurrencies()"
+                                        title="Swap currencies">⇄</button>
+                                </div>
+
+                                <div class="currency-converter-row">
+                                    <div class="currency-input-group">
+                                        <label>To</label>
+                                        <select id="currency-to" class="currency-select" onchange="convertCurrency()">
+                                            <option value="USD">🇺🇸 USD</option>
+                                            <option value="EUR">🇪🇺 EUR</option>
+                                            <option value="GBP">🇬🇧 GBP</option>
+                                            <option value="JPY">🇯🇵 JPY</option>
+                                            <option value="SGD">🇸🇬 SGD</option>
+                                            <option value="IDR">🇮🇩 IDR</option>
+                                        </select>
+                                    </div>
+                                    <div class="currency-input-group">
+                                        <label>Result</label>
+                                        <div class="currency-result-display">
+                                            <span class="currency-result-value" id="currency-result-value">--</span>
+                                            <span class="currency-result-flag" id="currency-result-flag">💱</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="currency-convert-btn" onclick="convertCurrency()">Convert</button>
+                            </div>
+                        </div>
+
+                        <!-- MAIN CURRENCY PAIRS TABLE -->
+                        <div class="currency-card">
+                            <div class="currency-card-header">
+                                <h3>📊 Main Currency Pairs</h3>
+                            </div>
+                            <div class="currency-pairs-table-wrapper">
+                                <table class="currency-pairs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Pair</th>
+                                            <th>Current Rate</th>
+                                            <th>Change</th>
+                                            <th>1-Day Trend</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="currency-pairs-tbody">
+                                        <tr>
+                                            <td colspan="4" class="currency-loading">Loading rates...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- INTERACTIVE CHART CARD -->
+                        <div class="currency-card" id="currency-chart-card">
+                            <div class="currency-card-header">
+                                <h3>📈 Interactive Chart</h3>
+                                <div class="currency-chart-controls">
+                                    <select id="currency-chart-pair" class="currency-chart-select"
+                                        onchange="renderCurrencyChart(currentChartPeriod)">
+                                        <option value="USD-IDR">USD to IDR</option>
+                                        <option value="EUR-IDR">EUR to IDR</option>
+                                        <option value="GBP-IDR">GBP to IDR</option>
+                                        <option value="USD-EUR">USD to EUR</option>
+                                        <option value="USD-GBP">USD to GBP</option>
+                                    </select>
+                                    <div class="currency-timeframe-buttons">
+                                        <button class="currency-timeframe-btn"
+                                            onclick="changeTimeframe('1D', this)">1D</button>
+                                        <button class="currency-timeframe-btn"
+                                            onclick="changeTimeframe('5D', this)">5D</button>
+                                        <button class="currency-timeframe-btn active"
+                                            onclick="changeTimeframe('1M', this)">1M</button>
+                                        <button class="currency-timeframe-btn"
+                                            onclick="changeTimeframe('6M', this)">6M</button>
+                                        <button class="currency-timeframe-btn"
+                                            onclick="changeTimeframe('1Y', this)">1Y</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="currency-card-body">
+                                <!-- CHART TYPE TOGGLE -->
+                                <div class="currency-chart-type-toggle">
+                                    <button class="currency-chart-type-btn active"
+                                        onclick="changeChartType('line', this)" title="Line Chart">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                                        </svg>
+                                        Line
+                                    </button>
+                                    <button class="currency-chart-type-btn" onclick="changeChartType('area', this)"
+                                        title="Area Chart">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M3 17l6-6 4 4 8-8v10H3z"></path>
+                                        </svg>
+                                        Area
+                                    </button>
+                                    <button class="currency-chart-type-btn"
+                                        onclick="changeChartType('candlestick', this)" title="Candlestick (Simulated)">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="5" y="8" width="3" height="8"></rect>
+                                            <rect x="11" y="6" width="3" height="10"></rect>
+                                            <rect x="17" y="10" width="3" height="6"></rect>
+                                        </svg>
+                                        Candle
+                                    </button>
+                                </div>
+
+                                <!-- MAIN CHART -->
+                                <div class="currency-chart-container">
+                                    <canvas id="currency-chart-canvas"></canvas>
+                                </div>
+
+                                <!-- RSI SUB-CHART -->
+                                <div id="currency-rsi-panel" class="currency-rsi-panel" style="display: none;">
+                                    <div class="currency-rsi-header">
+                                        <span>RSI (14)</span>
+                                        <div class="currency-rsi-legend">
+                                            <span class="rsi-zone overbought">Overbought (70+)</span>
+                                            <span class="rsi-zone oversold">Oversold (30-)</span>
+                                        </div>
+                                    </div>
+                                    <div class="currency-rsi-container">
+                                        <canvas id="currency-rsi-canvas"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- INDICATOR TOGGLE BUTTONS -->
+                                <div class="currency-indicator-controls">
+                                    <button id="btn-toggle-ma" class="currency-indicator-btn active"
+                                        onclick="toggleMA()">
+                                        <span class="indicator-icon" style="color: #f59e0b;">〰️</span>
+                                        MA(20)
+                                    </button>
+                                    <button id="btn-toggle-rsi" class="currency-indicator-btn" onclick="toggleRSI()">
+                                        <span class="indicator-icon" style="color: #3b82f6;">📊</span>
+                                        RSI(14)
+                                    </button>
+                                    <button class="currency-indicator-btn" onclick="alert('Settings coming soon!')">
+                                        <span class="indicator-icon">⚙️</span>
+                                        Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: SIDEBAR -->
+                    <div class="currency-sidebar">
+
+                        <!-- CURRENCIES LIST -->
+                        <div class="currency-card currency-sidebar-section">
+                            <div class="currency-card-header">
+                                <h3>Currencies List</h3>
+                            </div>
+                            <div class="currency-sidebar-body">
+                                <input type="text" class="currency-filter-input" id="currency-search-input"
+                                    placeholder="Filter currencies..." oninput="filterCurrencies()">
+                                <div class="currency-list" id="currency-list">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RECENT CONVERSIONS -->
+                        <div class="currency-card currency-sidebar-section">
+                            <div class="currency-card-header">
+                                <h3>🕐 Recent Conversions</h3>
+                            </div>
+                            <div class="currency-sidebar-body">
+                                <div class="currency-recent-list" id="currency-recent-list">
+                                    <div class="currency-recent-empty">No recent conversions yet</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+MODALS
+========================================== -->
+            <!-- Physics & Chemistry Modal -->
+            <div id="physics-chem-modal" class="modal-overlay hidden physics-chem-select">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 3h6v4H9z" />
+                            <path d="M7 7h10l-1 13H8z" />
+                        </svg>
+                        <span>Pilih Bidang Studi</span>
+                        <button class="icon-btn" onclick="closePhysicsChemModal()"
+                            style="margin-left:auto;width:28px;height:28px;">✕</button>
+                    </div>
+                    <div class="physics-chem-options">
+                        <button class="physics-chem-option" onclick="selectPhysicsChem('physics')">
+                            <div class="option-icon">⚛️</div>
+                            <div>
+                                <strong>FISIKA</strong>
+                                <p>Mekanika, Listrik, Optik, dll</p>
+                            </div>
+                        </button>
+                        <button class="physics-chem-option" onclick="selectPhysicsChem('chemistry')">
+                            <div class="option-icon">🧪</div>
+                            <div>
+                                <strong>KIMIA</strong>
+                                <p>Tabel Periodik, Struktur Atom</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Periodic Table Full Modal -->
+            <div id="periodic-table-modal" class="modal-overlay hidden periodic-table-modal">
+                <div class="modal-content large-modal">
+                    <div class="modal-header">
+                        <span>Tabel Periodik Unsur</span>
+                        <button class="icon-btn" onclick="closePeriodicTable()"
+                            style="margin-left:auto;width:28px;height:28px;"></button>
+                    </div>
+                    <div class="periodic-table-container">
+                        <div id="periodic-table-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Element Detail Modal -->
+            <div id="element-detail-modal" class="modal-overlay hidden element-detail-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span id="element-symbol-display">He</span>
+                        <span id="element-name-display">Helium</span>
+                        <button class="icon-btn" onclick="closeElementDetail()"
+                            style="margin-left:auto;width:28px;height:28px;">✕</button>
+                    </div>
+                    <div class="element-detail-content">
+                        <div class="element-header-detail">
+                            <h2 id="element-name-display-2">Helium</h2>
+                            <div id="element-category-display">Noble Gas</div>
+                        </div>
+                        <div class="element-grid-detail">
+                            <div class="detail-item"><span class="detail-label">Nomor Atom</span><span
+                                    class="detail-value" id="element-number">2</span></div>
+                            <div class="detail-item"><span class="detail-label">Massa Atom</span><span
+                                    class="detail-value" id="element-mass">4.003 u</span></div>
+                            <div class="detail-item"><span class="detail-label">Proton</span><span class="detail-value"
+                                    id="element-protons">2</span></div>
+                            <div class="detail-item"><span class="detail-label">Neutron</span><span class="detail-value"
+                                    id="element-neutrons">2</span></div>
+                            <div class="detail-item"><span class="detail-label">Golongan</span><span
+                                    class="detail-value" id="element-group">18</span></div>
+                            <div class="detail-item"><span class="detail-label">Periode</span><span class="detail-value"
+                                    id="element-period">1</span></div>
+                            <div class="detail-item"><span class="detail-label">Fase (STP)</span><span
+                                    class="detail-value" id="element-phase">Gas</span></div>
+                            <div class="detail-item"><span class="detail-label">Konfigurasi</span><span
+                                    class="detail-value" id="element-config">1s²</span></div>
+                        </div>
+                        <div class="element-description" id="element-desc">Helium adalah gas mulia yang tidak berwarna,
+                            tidak berbau, dan tidak berasa.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fullscreen 3D -->
+            <div id="fullscreen-3d" class="fullscreen-modal hidden">
+                <button class="close-fullscreen" onclick="toggleFullscreen3D()"></button>
+                <div id="fullscreen-container"></div>
+            </div>
+
+            <!-- History Panel -->
+            <div id="history-panel" class="side-panel hidden">
+                <div class="side-header">
+                    <h3>Riwayat Perhitungan</h3>
+                    <div class="side-actions">
+                        <button class="text-btn" onclick="clearHistory()">Hapus Semua</button>
+                        <button class="icon-btn" onclick="toggleHistory()">✕</button>
+                    </div>
+                </div>
+                <div class="side-content">
+                    <div id="history-list"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Modal -->
+            <div id="dashboard-modal" class="modal-overlay hidden">
+                <div class="modal-content large-modal">
+                    <div class="modal-header">
+                        <span>Dashboard Statistik</span>
+                        <button class="icon-btn" onclick="closeDashboard()"
+                            style="margin-left:auto;width:28px;height:28px;">✕</button>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="dashboard-stats">
+                            <div class="dash-card">
+                                <div class="dash-label">Total Perhitungan</div>
+                                <div class="dash-value" id="dash-total">0</div>
+                            </div>
+                            <div class="dash-card">
+                                <div class="dash-label">Fitur Terfavorit</div>
+                                <div class="dash-value" id="dash-favorite">-</div>
+                            </div>
+                            <div class="dash-card">
+                                <div class="dash-label">Fitur Aktif</div>
+                                <div class="dash-value" id="dash-active">0/15</div>
+                            </div>
+                        </div>
+                        <div class="dashboard-chart">
+                            <h4>Penggunaan per Fitur</h4>
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Palette -->
+            <div id="command-palette" class="modal-overlay hidden">
+                <div class="modal-content small-modal">
+                    <div class="modal-header">
+                        <input type="text" id="cmd-input" placeholder="Cari fitur...">
+                        <span class="cmd-hint">ESC</span>
+                    </div>
+                    <div class="modal-list" id="cmd-list"></div>
+                </div>
+            </div>
+
+            <!-- Export Menu -->
+            <div id="export-menu" class="modal-overlay hidden">
+                <div class="modal-content small-modal">
+                    <div class="modal-header">
+                        <span>Export Hasil</span>
+                        <button class="icon-btn" onclick="toggleExportMenu()"
+                            style="margin-left:auto;width:28px;height:28px;">✕</button>
+                    </div>
+                    <div class="export-options">
+                        <button class="export-option" onclick="exportAsTXT()">
+                            <div style="font-size:24px;">📄</div>
+                            <div><strong>Export TXT</strong>
+                                <p>File teks sederhana</p>
+                            </div>
+                        </button>
+                        <button class="export-option" onclick="exportAsPDF()">
+                            <div style="font-size:24px;">📕</div>
+                            <div><strong>Export PDF</strong>
+                                <p>Dokumen PDF profesional</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Modal -->
+            <div id="chat-modal" class="chat-modal hidden">
+                <div class="chat-header">
+                    <div class="chat-avatar">J</div>
+                    <div>
+                        <div class="chat-name">Jarvis Assistant</div>
+                        <div class="chat-status">● Online</div>
+                    </div>
+                    <button class="icon-btn" onclick="toggleChat()"
+                        style="margin-left:auto;width:28px;height:28px;">✕</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-message bot">
+                        <div class="message-content">Halo! Saya Jarvis. Ada yang bisa saya bantu?</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="file" id="chat-file" style="display:none;" onchange="handleFileUpload(event)"
+                        accept=".txt,.md,.js,.html,.css,.json">
+                    <button class="chat-btn-icon" onclick="document.getElementById('chat-file').click()"
+                        title="Upload File"></button>
+                    <input type="text" id="chat-input" placeholder="Ketik pesan..." onkeypress="handleChatEnter(event)">
+                    <button class="chat-btn-icon" onclick="toggleVoiceInput()" title="Voice Input">🎤</button>
+                    <button class="chat-send" onclick="sendMessage()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Bubble -->
+            <div class="chat-bubble" onclick="toggleChat()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+            </div>
+
+            <!-- GEOMETRY MODAL (SAMA DENGAN PHYSICS/CHEMISTRY) -->
+            <div id="geometry-modal" class="modal-overlay hidden">
+                <div class="modal-content physics-chem-select">
+                    <div class="modal-header">
+                        <div class="cmd-item-icon"></div>
+                        <input type="text" value="Pilih Modul Geometry" readonly>
+                        <button class="text-btn" onclick="closeGeometryModal()">✕</button>
+                    </div>
+                    <div class="physics-chem-options">
+                        <button class="physics-chem-option" onclick="selectGeometryModule('distance')">
+                            <div class="option-icon">📏</div>
+                            <div>
+                                <strong>Distance</strong>
+                                <p>Hitung jarak antara 2 titik (1D, 2D, 3D, N-D)</p>
+                            </div>
+                        </button>
+                        <button class="physics-chem-option" onclick="selectGeometryModule('midpoint')">
+                            <div class="option-icon">🎯</div>
+                            <div>
+                                <strong>Midpoint</strong>
+                                <p>Titik tengah antara 2 koordinat</p>
+                            </div>
+                        </button>
+                        <button class="physics-chem-option" onclick="selectGeometryModule('others')">
+                            <div class="option-icon">📐</div>
+                            <div>
+                                <strong>Others</strong>
+                                <p>Section Formula, Slope, Point to Line</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+           <script src="script/script.js"></script>
+</body>
+
+</html>
