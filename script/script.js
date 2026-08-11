@@ -2230,49 +2230,54 @@ let currentPercentTab = 'konversi';
 function renderPercent() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     const tabs = [
         { id: 'konversi', label: 'Konversi' },
         { id: 'pecahan', label: 'Operasi Pecahan' },
         { id: 'persen', label: 'Operasi Persen' }
     ];
-
     container.innerHTML = `
         <div class="percent-dashboard">
+            <div class="percent-header-banner">
+                <div class="percent-header-icon">%</div>
+                <div class="percent-header-info">
+                    <div class="percent-header-title">PERSEN & PECAHAN</div>
+                    <div class="percent-header-sub">Konversi • Operasi Pecahan • Operasi Persen</div>
+                </div>
+                <div class="percent-header-chip">a/b × 100%</div>
+            </div>
             <div class="percent-tabs">
                 ${tabs.map(t => `
                     <button type="button"
                             class="percent-tab-btn ${t.id === currentPercentTab ? 'active' : ''}"
-                            data-tab="${t.id}"
-                            onclick="switchPercentTab('${t.id}')">
+                            data-tab="${t.id}">
                         ${t.label}
                     </button>
                 `).join('')}
             </div>
-
             <div id="percent-content">
                 ${getPercentTabHTML()}
             </div>
         </div>
     `;
-
+    // ✅ FIX BUG TAB: addEventListener, bukan onclick inline
+    container.querySelectorAll('.percent-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchPercentTab(btn.dataset.tab);
+        });
+    });
     if (currentPercentTab === 'konversi') updatePercentConversionFields();
     if (currentPercentTab === 'persen') updatePercentOperationFields();
 }
 
 function switchPercentTab(tab) {
     currentPercentTab = tab;
-
     const content = document.getElementById('percent-content');
     if (content) content.innerHTML = getPercentTabHTML();
-
     document.querySelectorAll('.percent-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
     });
-
     if (tab === 'konversi') updatePercentConversionFields();
     if (tab === 'persen') updatePercentOperationFields();
 }
@@ -2280,112 +2285,123 @@ function switchPercentTab(tab) {
 function getPercentTabHTML() {
     if (currentPercentTab === 'konversi') {
         return `
-            <div class="input-group">
-                <label>Jenis Konversi</label>
-                <select id="pct-conv-type" onchange="updatePercentConversionFields()">
-                    <option value="frac-to-dec">Pecahan → Desimal</option>
-                    <option value="frac-to-percent">Pecahan → Persen</option>
-                    <option value="frac-to-mixed">Pecahan → Pecahan Campuran</option>
-                    <option value="frac-to-simple">Pecahan → Pecahan Sederhana</option>
-                    <option value="frac-to-ratio">Pecahan → Perbandingan</option>
-
-                    <option value="mixed-to-frac">Pecahan Campuran → Pecahan Biasa</option>
-                    <option value="mixed-to-dec">Pecahan Campuran → Desimal</option>
-                    <option value="mixed-to-percent">Pecahan Campuran → Persen</option>
-                    <option value="mixed-to-ratio">Pecahan Campuran → Perbandingan</option>
-
-                    <option value="dec-to-frac">Desimal → Pecahan</option>
-                    <option value="dec-to-percent">Desimal → Persen</option>
-                    <option value="dec-to-mixed">Desimal → Pecahan Campuran</option>
-
-                    <option value="percent-to-frac">Persen → Pecahan</option>
-                    <option value="percent-to-dec">Persen → Desimal</option>
-                    <option value="percent-to-mixed">Persen → Pecahan Campuran</option>
-                    <option value="percent-to-ratio">Persen → Perbandingan</option>
-                </select>
-            </div>
-
-            <div id="pct-conv-fields"></div>
-
-            <button class="btn-calc" onclick="calcPercentConversion()">Konversi</button>
-
-            <div class="percent-note">
-                Format yang didukung:<br>
-                <span class="percent-example">3/4</span><br>
-                <span class="percent-example">-5/6</span><br>
-                <span class="percent-example">1 2/3</span><br>
-                <span class="percent-example">0,75 atau 0.75</span><br>
-                <span class="percent-example">75%</span><br><br>
-                Catatan: desimal berulang seperti 0,333 akan dianggap 333/1000. Jika ingin 1/3, tulis langsung 1/3.
+            <div class="percent-card">
+                <div class="percent-card-header">
+                    <div class="percent-card-icon">🔄</div>
+                    <div class="percent-card-info">
+                        <div class="percent-card-title">Konversi Pecahan & Persen</div>
+                        <div class="percent-card-formula">a/b ⇄ desimal ⇄ %</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Jenis Konversi</label>
+                    <select id="pct-conv-type" onchange="updatePercentConversionFields()">
+                        <option value="frac-to-dec">Pecahan → Desimal</option>
+                        <option value="frac-to-percent">Pecahan → Persen</option>
+                        <option value="frac-to-mixed">Pecahan → Pecahan Campuran</option>
+                        <option value="frac-to-simple">Pecahan → Pecahan Sederhana</option>
+                        <option value="frac-to-ratio">Pecahan → Perbandingan</option>
+                        <option value="mixed-to-frac">Pecahan Campuran → Pecahan Biasa</option>
+                        <option value="mixed-to-dec">Pecahan Campuran → Desimal</option>
+                        <option value="mixed-to-percent">Pecahan Campuran → Persen</option>
+                        <option value="mixed-to-ratio">Pecahan Campuran → Perbandingan</option>
+                        <option value="dec-to-frac">Desimal → Pecahan</option>
+                        <option value="dec-to-percent">Desimal → Persen</option>
+                        <option value="dec-to-mixed">Desimal → Pecahan Campuran</option>
+                        <option value="percent-to-frac">Persen → Pecahan</option>
+                        <option value="percent-to-dec">Persen → Desimal</option>
+                        <option value="percent-to-mixed">Persen → Pecahan Campuran</option>
+                        <option value="percent-to-ratio">Persen → Perbandingan</option>
+                    </select>
+                </div>
+                <div id="pct-conv-fields"></div>
+                <button class="btn-calc" onclick="calcPercentConversion()">Hitung</button>
+                <div class="percent-note">
+                    Format yang didukung:<br>
+                    <span class="percent-example">3/4</span>
+                    <span class="percent-example">-5/6</span>
+                    <span class="percent-example">1 2/3</span>
+                    <span class="percent-example">0,75 atau 0.75</span>
+                    <span class="percent-example">75%</span><br><br>
+                    Catatan: desimal berulang seperti 0,333 akan dianggap 333/1000. Jika ingin 1/3, tulis langsung 1/3.
+                </div>
             </div>
         `;
     }
-
     if (currentPercentTab === 'pecahan') {
         return `
-            <div class="input-group">
-                <label>Operasi</label>
-                <select id="frac-op">
-                    <option value="add">Penjumlahan (+)</option>
-                    <option value="sub">Pengurangan (−)</option>
-                    <option value="mul">Perkalian (×)</option>
-                    <option value="div">Pembagian (÷)</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Pecahan A</label>
-                <input type="text" id="frac-a" placeholder="3/4 atau 1 2/3">
-            </div>
-
-            <div class="input-group">
-                <label>Pecahan B</label>
-                <input type="text" id="frac-b" placeholder="2/5">
-            </div>
-
-            <button class="btn-calc" onclick="calcFractionOperation()">Hitung</button>
-
-            <div class="percent-note">
-                Contoh:<br>
-                <span class="percent-example">3/4 + 2/5</span><br>
-                <span class="percent-example">1 2/3 × 3/4</span><br>
-                <span class="percent-example">7/3 ÷ 2</span><br><br>
-                Hasil akan ditampilkan sebagai pecahan sederhana, pecahan campuran, desimal, dan persen.
+            <div class="percent-card">
+                <div class="percent-card-header">
+                    <div class="percent-card-icon">➗</div>
+                    <div class="percent-card-info">
+                        <div class="percent-card-title">Operasi Pecahan</div>
+                        <div class="percent-card-formula">a/b ±×÷ c/d</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operasi</label>
+                    <select id="frac-op">
+                        <option value="add">Penjumlahan (+)</option>
+                        <option value="sub">Pengurangan (−)</option>
+                        <option value="mul">Perkalian (×)</option>
+                        <option value="div">Pembagian (÷)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Pecahan A</label>
+                    <input type="text" id="frac-a" placeholder="3/4 atau 1 2/3">
+                </div>
+                <div class="input-group">
+                    <label>Pecahan B</label>
+                    <input type="text" id="frac-b" placeholder="2/5">
+                </div>
+                <button class="btn-calc" onclick="calcFractionOperation()">Hitung</button>
+                <div class="percent-note">
+                    Contoh:<br>
+                    <span class="percent-example">3/4 + 2/5</span>
+                    <span class="percent-example">1 2/3 × 3/4</span>
+                    <span class="percent-example">7/3 ÷ 2</span><br><br>
+                    Hasil akan ditampilkan sebagai pecahan sederhana, pecahan campuran, desimal, dan persen.
+                </div>
             </div>
         `;
     }
-
     if (currentPercentTab === 'persen') {
         return `
-            <div class="input-group">
-                <label>Jenis Operasi Persen</label>
-                <select id="pct-op-mode" onchange="updatePercentOperationFields()">
-                    <option value="p-of">A% dari B</option>
-                    <option value="a-of-b">A berapa % dari B</option>
-                    <option value="increase">B + A%</option>
-                    <option value="decrease">B - A%</option>
-                    <option value="change">Perubahan % dari A ke B</option>
-                    <option value="discount">Diskon A% dari harga B</option>
-                    <option value="markup">Markup A% dari modal B</option>
-                    <option value="reverse-increase">Nilai awal sebelum naik A% menjadi B</option>
-                    <option value="reverse-decrease">Nilai awal sebelum turun A% menjadi B</option>
-                </select>
-            </div>
-
-            <div id="pct-op-fields"></div>
-
-            <button class="btn-calc" onclick="calcPercentOperation()">Hitung</button>
-
-            <div class="percent-note">
-                Contoh:<br>
-                <span class="percent-example">20% dari 150</span><br>
-                <span class="percent-example">30 berapa % dari 150</span><br>
-                <span class="percent-example">harga 120 setelah diskon 25%</span><br>
-                <span class="percent-example">perubahan dari 80 ke 100</span>
+            <div class="percent-card">
+                <div class="percent-card-header">
+                    <div class="percent-card-icon">💯</div>
+                    <div class="percent-card-info">
+                        <div class="percent-card-title">Operasi Persen</div>
+                        <div class="percent-card-formula">A% × B</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Jenis Operasi Persen</label>
+                    <select id="pct-op-mode" onchange="updatePercentOperationFields()">
+                        <option value="p-of">A% dari B</option>
+                        <option value="a-of-b">A berapa % dari B</option>
+                        <option value="increase">B + A%</option>
+                        <option value="decrease">B - A%</option>
+                        <option value="change">Perubahan % dari A ke B</option>
+                        <option value="discount">Diskon A% dari harga B</option>
+                        <option value="markup">Markup A% dari modal B</option>
+                        <option value="reverse-increase">Nilai awal sebelum naik A% menjadi B</option>
+                        <option value="reverse-decrease">Nilai awal sebelum turun A% menjadi B</option>
+                    </select>
+                </div>
+                <div id="pct-op-fields"></div>
+                <button class="btn-calc" onclick="calcPercentOperation()">Hitung</button>
+                <div class="percent-note">
+                    Contoh:<br>
+                    <span class="percent-example">20% dari 150</span>
+                    <span class="percent-example">30 berapa % dari 150</span>
+                    <span class="percent-example">harga 120 setelah diskon 25%</span>
+                    <span class="percent-example">perubahan dari 80 ke 100</span>
+                </div>
             </div>
         `;
     }
-
     return '';
 }
 
@@ -3112,22 +3128,16 @@ let currentTrigTab = 'fungsi';
 function renderTrig() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const threeContainer = document.getElementById('three-container');
     if (threeContainer) threeContainer.classList.add('hidden');
-
     const svgContainer = document.getElementById('svg-shape-container');
     if (svgContainer) svgContainer.classList.add('hidden');
-
     const chartContainer = document.getElementById('chart-container');
     if (chartContainer) chartContainer.classList.add('hidden');
-
     const middlePanel = document.getElementById('middle-panel');
     if (middlePanel) middlePanel.classList.add('hidden');
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     const tabs = [
         { id: 'fungsi', label: 'Fungsi' },
         { id: 'invers', label: 'Invers' },
@@ -3135,214 +3145,242 @@ function renderTrig() {
         { id: 'konversi', label: 'Konversi Sudut' },
         { id: 'hukum', label: 'Hukum Segitiga' }
     ];
-
     container.innerHTML = `
         <div class="trig-dashboard">
+            <div class="trig-header-banner">
+                <div class="trig-header-icon">∿</div>
+                <div class="trig-header-info">
+                    <div class="trig-header-title">TRIGONOMETRI</div>
+                    <div class="trig-header-sub">Fungsi • Invers • Segitiga • Konversi • Hukum</div>
+                </div>
+                <div class="trig-header-chip">sin²θ + cos²θ = 1</div>
+            </div>
             <div class="trig-tabs">
                 ${tabs.map(t => `
                     <button type="button"
                             class="trig-tab-btn ${t.id === currentTrigTab ? 'active' : ''}"
-                            data-tab="${t.id}"
-                            onclick="switchTrigTab('${t.id}')">
+                            data-tab="${t.id}">
                         ${t.label}
                     </button>
                 `).join('')}
             </div>
-
             <div id="trig-content">
                 ${getTrigTabHTML()}
             </div>
         </div>
     `;
-
+    // ✅ FIX gaya lama: bind tab pakai addEventListener, anti bug "tidak bisa dipencet"
+    container.querySelectorAll('.trig-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchTrigTab(btn.dataset.tab);
+        });
+    });
     if (currentTrigTab === 'hukum') updateTrigLawFields();
 }
 
 function switchTrigTab(tab) {
     currentTrigTab = tab;
-
     const content = document.getElementById('trig-content');
     if (content) content.innerHTML = getTrigTabHTML();
-
     document.querySelectorAll('.trig-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
     });
-
     if (tab === 'hukum') updateTrigLawFields();
 }
 
 function getTrigTabHTML() {
     if (currentTrigTab === 'fungsi') {
         return `
-            <div class="input-group">
-                <label>Fungsi Trigonometri</label>
-                <select id="trig-func-type">
-                    <option value="sin">sin</option>
-                    <option value="cos">cos</option>
-                    <option value="tan">tan</option>
-                    <option value="csc">csc / cosec</option>
-                    <option value="sec">sec</option>
-                    <option value="cot">cot</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Satuan Sudut</label>
-                <select id="trig-angle-unit">
-                    <option value="deg">Derajat (°)</option>
-                    <option value="rad">Radian (rad)</option>
-                    <option value="grad">Gradian (grad)</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Nilai Sudut</label>
-                <input type="text" id="trig-angle-value" placeholder="45">
-            </div>
-
-            <button class="btn-calc" onclick="calcTrigFunction()">Hitung</button>
-
-            <div class="trig-note">
-                Contoh:<br>
-                <span class="trig-example">sin 45°</span><br>
-                <span class="trig-example">tan 1.5708 rad</span><br>
-                <span class="trig-example">sec 60°</span><br>
-                <span class="trig-example">cot 30°</span><br><br>
-                Hasil akan menampilkan semua fungsi trigonometri untuk sudut tersebut.
+            <div class="trig-card">
+                <div class="trig-card-header">
+                    <div class="trig-card-icon">📐</div>
+                    <div class="trig-card-info">
+                        <div class="trig-card-title">Fungsi Trigonometri</div>
+                        <div class="trig-card-formula">sin θ = opp / hyp</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi Trigonometri</label>
+                    <select id="trig-func-type">
+                        <option value="sin">sin</option>
+                        <option value="cos">cos</option>
+                        <option value="tan">tan</option>
+                        <option value="csc">csc / cosec</option>
+                        <option value="sec">sec</option>
+                        <option value="cot">cot</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Satuan Sudut</label>
+                    <select id="trig-angle-unit">
+                        <option value="deg">Derajat (°)</option>
+                        <option value="rad">Radian (rad)</option>
+                        <option value="grad">Gradian (grad)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Nilai Sudut</label>
+                    <input type="text" id="trig-angle-value" placeholder="45">
+                </div>
+                <button class="btn-calc" onclick="calcTrigFunction()">Hitung</button>
+                <div class="trig-note">
+                    Contoh:<br>
+                    <span class="trig-example">sin 45°</span>
+                    <span class="trig-example">tan 1.5708 rad</span>
+                    <span class="trig-example">sec 60°</span>
+                    <span class="trig-example">cot 30°</span><br><br>
+                    Hasil akan menampilkan semua fungsi trigonometri untuk sudut tersebut.
+                </div>
             </div>
         `;
     }
-
     if (currentTrigTab === 'invers') {
         return `
-            <div class="input-group">
-                <label>Fungsi Invers</label>
-                <select id="trig-inv-func">
-                    <option value="arcsin">arcsin / sin⁻¹</option>
-                    <option value="arccos">arccos / cos⁻¹</option>
-                    <option value="arctan">arctan / tan⁻¹</option>
-                    <option value="arccsc">arccsc / csc⁻¹</option>
-                    <option value="arcsec">arcsec / sec⁻¹</option>
-                    <option value="arccot">arccot / cot⁻¹</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Nilai Input</label>
-                <input type="text" id="trig-inv-value" placeholder="0.5">
-            </div>
-
-            <div class="input-group">
-                <label>Satuan Hasil</label>
-                <select id="trig-inv-output-unit">
-                    <option value="deg">Derajat (°)</option>
-                    <option value="rad">Radian (rad)</option>
-                    <option value="grad">Gradian (grad)</option>
-                </select>
-            </div>
-
-            <button class="btn-calc" onclick="calcTrigInverse()">Hitung</button>
-
-            <div class="trig-note">
-                Contoh:<br>
-                <span class="trig-example">arcsin 0.5 = 30°</span><br>
-                <span class="trig-example">arccos 0 = 90°</span><br>
-                <span class="trig-example">arctan 1 = 45°</span><br><br>
-                Domain arcsin dan arccos: -1 sampai 1.<br>
-                Domain arccsc dan arcsec: |x| ≥ 1.
+            <div class="trig-card">
+                <div class="trig-card-header">
+                    <div class="trig-card-icon">🔄</div>
+                    <div class="trig-card-info">
+                        <div class="trig-card-title">Invers Trigonometri</div>
+                        <div class="trig-card-formula">θ = arcsin(x)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi Invers</label>
+                    <select id="trig-inv-func">
+                        <option value="arcsin">arcsin / sin⁻¹</option>
+                        <option value="arccos">arccos / cos⁻¹</option>
+                        <option value="arctan">arctan / tan⁻¹</option>
+                        <option value="arccsc">arccsc / csc⁻¹</option>
+                        <option value="arcsec">arcsec / sec⁻¹</option>
+                        <option value="arccot">arccot / cot⁻¹</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Nilai Input</label>
+                    <input type="text" id="trig-inv-value" placeholder="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Satuan Hasil</label>
+                    <select id="trig-inv-output-unit">
+                        <option value="deg">Derajat (°)</option>
+                        <option value="rad">Radian (rad)</option>
+                        <option value="grad">Gradian (grad)</option>
+                    </select>
+                </div>
+                <button class="btn-calc" onclick="calcTrigInverse()">Hitung</button>
+                <div class="trig-note">
+                    Contoh:<br>
+                    <span class="trig-example">arcsin 0.5 = 30°</span>
+                    <span class="trig-example">arccos 0 = 90°</span>
+                    <span class="trig-example">arctan 1 = 45°</span><br><br>
+                    Domain arcsin dan arccos: -1 sampai 1.<br>
+                    Domain arccsc dan arcsec: |x| ≥ 1.
+                </div>
             </div>
         `;
     }
-
     if (currentTrigTab === 'segitiga') {
         return `
-            <div class="input-group">
-                <label>Sisi Depan (opposite)</label>
-                <input type="text" id="tri-opp" placeholder="3">
-            </div>
-
-            <div class="input-group">
-                <label>Sisi Samping (adjacent)</label>
-                <input type="text" id="tri-adj" placeholder="4">
-            </div>
-
-            <div class="input-group">
-                <label>Sisi Miring (hypotenuse)</label>
-                <input type="text" id="tri-hyp" placeholder="5">
-            </div>
-
-            <button class="btn-calc" onclick="calcRightTriangle()">Hitung</button>
-
-            <div class="trig-note">
-                Isi tepat 2 sisi saja.<br><br>
-                Contoh:<br>
-                <span class="trig-example">sisi depan = 3, sisi samping = 4</span><br>
-                <span class="trig-example">sisi depan = 6, sisi miring = 10</span><br>
-                <span class="trig-example">sisi samping = 8, sisi miring = 10</span>
+            <div class="trig-card">
+                <div class="trig-card-header">
+                    <div class="trig-card-icon">📏</div>
+                    <div class="trig-card-info">
+                        <div class="trig-card-title">Segitiga Siku-Siku</div>
+                        <div class="trig-card-formula">a² + b² = c²</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Sisi Depan (opposite)</label>
+                    <input type="text" id="tri-opp" placeholder="3">
+                </div>
+                <div class="input-group">
+                    <label>Sisi Samping (adjacent)</label>
+                    <input type="text" id="tri-adj" placeholder="4">
+                </div>
+                <div class="input-group">
+                    <label>Sisi Miring (hypotenuse)</label>
+                    <input type="text" id="tri-hyp" placeholder="5">
+                </div>
+                <button class="btn-calc" onclick="calcRightTriangle()">Hitung</button>
+                <div class="trig-note">
+                    Isi tepat 2 sisi saja.<br><br>
+                    Contoh:<br>
+                    <span class="trig-example">sisi depan = 3, sisi samping = 4</span>
+                    <span class="trig-example">sisi depan = 6, sisi miring = 10</span>
+                    <span class="trig-example">sisi samping = 8, sisi miring = 10</span>
+                </div>
             </div>
         `;
     }
-
     if (currentTrigTab === 'konversi') {
         return `
-            <div class="input-group">
-                <label>Nilai Sudut</label>
-                <input type="text" id="conv-angle-value" placeholder="180">
-            </div>
-
-            <div class="input-group">
-                <label>Dari</label>
-                <select id="conv-angle-from">
-                    <option value="deg">Derajat (°)</option>
-                    <option value="rad">Radian (rad)</option>
-                    <option value="grad">Gradian (grad)</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Ke</label>
-                <select id="conv-angle-to">
-                    <option value="rad">Radian (rad)</option>
-                    <option value="deg">Derajat (°)</option>
-                    <option value="grad">Gradian (grad)</option>
-                </select>
-            </div>
-
-            <button class="btn-calc" onclick="calcAngleConversion()">Konversi</button>
-
-            <div class="trig-note">
-                Contoh:<br>
-                <span class="trig-example">180° = π rad</span><br>
-                <span class="trig-example">π/2 rad = 90°</span><br>
-                <span class="trig-example">100 grad = 90°</span>
+            <div class="trig-card">
+                <div class="trig-card-header">
+                    <div class="trig-card-icon">🔁</div>
+                    <div class="trig-card-info">
+                        <div class="trig-card-title">Konversi Sudut</div>
+                        <div class="trig-card-formula">° ⇄ rad ⇄ grad</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Nilai Sudut</label>
+                    <input type="text" id="conv-angle-value" placeholder="180">
+                </div>
+                <div class="input-group">
+                    <label>Dari</label>
+                    <select id="conv-angle-from">
+                        <option value="deg">Derajat (°)</option>
+                        <option value="rad">Radian (rad)</option>
+                        <option value="grad">Gradian (grad)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Ke</label>
+                    <select id="conv-angle-to">
+                        <option value="rad">Radian (rad)</option>
+                        <option value="deg">Derajat (°)</option>
+                        <option value="grad">Gradian (grad)</option>
+                    </select>
+                </div>
+                <button class="btn-calc" onclick="calcAngleConversion()">Konversi</button>
+                <div class="trig-note">
+                    Contoh:<br>
+                    <span class="trig-example">180° = π rad</span>
+                    <span class="trig-example">π/2 rad = 90°</span>
+                    <span class="trig-example">100 grad = 90°</span>
+                </div>
             </div>
         `;
     }
-
     if (currentTrigTab === 'hukum') {
         return `
-            <div class="input-group">
-                <label>Mode</label>
-                <select id="trig-law-mode" onchange="updateTrigLawFields()">
-                    <option value="cosine">Hukum Cosinus (2 sisi + sudut apit)</option>
-                    <option value="sine">Hukum Sinus (2 sudut + 1 sisi)</option>
-                </select>
-            </div>
-
-            <div id="trig-law-fields"></div>
-
-            <button class="btn-calc" onclick="calcTrigLaw()">Hitung</button>
-
-            <div class="trig-note">
-                Hukum Cosinus:<br>
-                <span class="trig-example">a² = b² + c² - 2bc·cos(A)</span><br><br>
-                Hukum Sinus:<br>
-                <span class="trig-example">a/sin(A) = b/sin(B) = c/sin(C)</span><br><br>
-                Semua sudut dalam derajat.
+            <div class="trig-card">
+                <div class="trig-card-header">
+                    <div class="trig-card-icon">⚖️</div>
+                    <div class="trig-card-info">
+                        <div class="trig-card-title">Hukum Segitiga</div>
+                        <div class="trig-card-formula">sinus & cosinus</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Mode</label>
+                    <select id="trig-law-mode" onchange="updateTrigLawFields()">
+                        <option value="cosine">Hukum Cosinus (2 sisi + sudut apit)</option>
+                        <option value="sine">Hukum Sinus (2 sudut + 1 sisi)</option>
+                    </select>
+                </div>
+                <div id="trig-law-fields"></div>
+                <button class="btn-calc" onclick="calcTrigLaw()">Hitung</button>
+                <div class="trig-note">
+                    Hukum Cosinus:<br>
+                    <span class="trig-example">a² = b² + c² - 2bc·cos(A)</span><br><br>
+                    Hukum Sinus:<br>
+                    <span class="trig-example">a/sin(A) = b/sin(B) = c/sin(C)</span><br><br>
+                    Semua sudut dalam derajat.
+                </div>
             </div>
         `;
     }
-
     return '';
 }
 
@@ -4054,49 +4092,64 @@ const CONVERTER_SYSTEM = {
 function renderConvert() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     container.innerHTML = `
         <div class="converter-dashboard">
+            <div class="conv-header-banner">
+                <div class="conv-header-icon">🔄</div>
+                <div class="conv-header-info">
+                    <div class="conv-header-title">KONVERSI SATUAN</div>
+                    <div class="conv-header-sub">Suhu • Panjang • Berat • Luas • Volume • Kecepatan • Waktu • Tekanan • Energi • Daya • Data • Sudut</div>
+                </div>
+                <div class="conv-header-chip">1 km = 1000 m</div>
+            </div>
             <div class="converter-category-grid">
                 ${Object.entries(CONVERTER_SYSTEM).map(([key, sys]) => `
                     <button type="button"
                             class="converter-cat-btn ${key === converterCategory ? 'active' : ''}"
-                            data-cat="${key}"
-                            onclick="setConverterCategory('${key}')">
+                            data-cat="${key}">
                         <span>${sys.icon}</span>
                         <small>${sys.label}</small>
                     </button>
                 `).join('')}
             </div>
-
-            <div class="converter-form-grid">
-                <div class="converter-field">
-                    <label>Dari</label>
-                    <select id="conv-from" class="converter-select" onchange="converterLive()"></select>
+            <div class="conv-card">
+                <div class="conv-card-header">
+                    <div class="conv-card-icon">⚙️</div>
+                    <div class="conv-card-info">
+                        <div class="conv-card-title">Universal Converter</div>
+                        <div class="conv-card-formula">nilai × faktor = hasil</div>
+                    </div>
                 </div>
-
-                <button type="button" class="converter-swap" onclick="swapConverterUnits()">⇄</button>
-
-                <div class="converter-field">
-                    <label>Ke</label>
-                    <select id="conv-to" class="converter-select" onchange="converterLive()"></select>
+                <div class="converter-form-grid">
+                    <div class="converter-field">
+                        <label>Dari</label>
+                        <select id="conv-from" class="converter-select" onchange="converterLive()"></select>
+                    </div>
+                    <button type="button" class="converter-swap" id="conv-swap-btn">⇄</button>
+                    <div class="converter-field">
+                        <label>Ke</label>
+                        <select id="conv-to" class="converter-select" onchange="converterLive()"></select>
+                    </div>
                 </div>
+                <div class="converter-field">
+                    <label>Nilai</label>
+                    <input type="text" id="conv-value" class="converter-input" placeholder="0" oninput="converterLive()">
+                </div>
+                <button class="btn-calc" onclick="calcConvert()">Konversi</button>
+                <div id="unit-visual" class="unit-visual"></div>
             </div>
-
-            <div class="converter-field">
-                <label>Nilai</label>
-                <input type="text" id="conv-value" class="converter-input" placeholder="0" oninput="converterLive()">
-            </div>
-
-            <button class="btn-calc" onclick="calcConvert()">Konversi</button>
-
-            <div id="unit-visual" class="unit-visual"></div>
         </div>
     `;
-
+    // ✅ FIX gaya lama: bind kategori & swap pakai addEventListener, anti bug "tidak bisa dipencet"
+    container.querySelectorAll('.converter-cat-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            setConverterCategory(btn.dataset.cat);
+        });
+    });
+    const swapBtn = document.getElementById('conv-swap-btn');
+    if (swapBtn) swapBtn.addEventListener('click', swapConverterUnits);
     setConverterCategory(converterCategory);
 }
 
@@ -4472,14 +4525,86 @@ const KURS_IDR = { USD: 16250, EUR: 17600, SGD: 12050, JPY: 107 };
 function renderCurrency() { const codes = [...Object.keys(KURS_IDR), 'IDR']; document.getElementById('dynamic-inputs').innerHTML = `${mkSelect('cur-from', 'Dari', codes.map(c => ({ v: c, l: c })))}${mkSelect('cur-to', 'Ke', codes.map(c => ({ v: c, l: c })))}${mkInput('cur-amt', 'Jumlah', '')}${mkBtn('calcCurrency')}`; }
 function calcCurrency() { const from = document.getElementById('cur-from').value, to = document.getElementById('cur-to').value, amt = getVal('cur-amt'); const toIdr = (code, amount) => code === 'IDR' ? amount : amount * KURS_IDR[code]; const fromIdr = (code, amount) => code === 'IDR' ? amount : amount / KURS_IDR[code]; const res = fromIdr(to, toIdr(from, amt)); let steps = isLearningMode ? [`Konversi ${from} ke IDR`, `Konversi IDR ke ${to}`, `= ${res.toFixed(2)}`] : null; setResult(res.toFixed(2), steps); saveToHistory('Kurs', res.toFixed(2)); }
 function renderFlat() {
-   
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
-   
-    document.getElementById('dynamic-inputs').innerHTML = `${mkSelect('flat-type', 'Bangun Datar', [{ v: 'sq', l: 'Persegi' }, { v: 'rect', l: 'Persegi Panjang' }, { v: 'circ', l: 'Lingkaran' }, { v: 'tri', l: 'Segitiga' }, { v: 'para', l: 'Jajar Genjang' }, { v: 'trap', l: 'Trapesium' }, { v: 'rhomb', l: 'Belah Ketupat' }, { v: 'kite', l: 'Layang-layang' }])}<div id="flat-fields"></div>${mkBtn('calcFlat')}`;
-    updateFlatFields(); updateFlatShape('sq'); document.getElementById('flat-type').addEventListener('change', function () { updateFlatFields(); updateFlatShape(this.value); });
+    const container = document.getElementById('dynamic-inputs');
+    if (!container) return;
+    const shapes = [
+        { v: 'sq', l: 'Persegi' },
+        { v: 'rect', l: 'Persegi Panjang' },
+        { v: 'circ', l: 'Lingkaran' },
+        { v: 'tri', l: 'Segitiga' },
+        { v: 'para', l: 'Jajar Genjang' },
+        { v: 'trap', l: 'Trapesium' },
+        { v: 'rhomb', l: 'Belah Ketupat' },
+        { v: 'kite', l: 'Layang-layang' }
+    ];
+    container.innerHTML = `
+        <div class="flat-dashboard">
+            <div class="flat-header-banner">
+                <div class="flat-header-icon">⬛</div>
+                <div class="flat-header-info">
+                    <div class="flat-header-title">BANGUN DATAR</div>
+                    <div class="flat-header-sub">Luas & Keliling • 8 Bangun • Visual SVG</div>
+                </div>
+                <div class="flat-header-chip">L & K = f(sisi)</div>
+            </div>
+            <div class="flat-card">
+                <div class="flat-card-header">
+                    <div class="flat-card-icon">📐</div>
+                    <div class="flat-card-info">
+                        <div class="flat-card-title">2D Shape Engine</div>
+                        <div class="flat-card-formula">Luas • Keliling per bangun</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Bangun Datar</label>
+                    <select id="flat-type">
+                        ${shapes.map(s => `<option value="${s.v}">${s.l}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="flat-chips">
+                    ${shapes.map(s => `<button type="button" class="flat-chip" data-shape="${s.v}">${s.l}</button>`).join('')}
+                </div>
+                <div id="flat-fields"></div>
+                <button type="button" class="btn-calc" id="flat-calc-btn">Hitung</button>
+                <div class="flat-note">
+                    Pilih bangun (dropdown atau chip) → isi dimensi → Hitung.<br>
+                    Visual bangun + rumus tampil di panel tengah.
+                </div>
+            </div>
+        </div>
+    `;
+    // ✅ bind aman pakai addEventListener (anti bug "tidak bisa dipencet")
+    document.getElementById('flat-type').addEventListener('change', function () {
+        updateFlatFields();
+        updateFlatShape(this.value);
+        syncFlatChips(this.value);
+    });
+    const btn = document.getElementById('flat-calc-btn');
+    if (btn) btn.addEventListener('click', calcFlat);
+    container.querySelectorAll('.flat-chip').forEach(ch => {
+        ch.addEventListener('click', function () {
+            const sel = document.getElementById('flat-type');
+            if (!sel) return;
+            sel.value = ch.dataset.shape;
+            updateFlatFields();
+            updateFlatShape(ch.dataset.shape);
+            syncFlatChips(ch.dataset.shape);
+        });
+    });
+    updateFlatFields();
+    updateFlatShape('sq');
+    syncFlatChips('sq');
 }
+
+// Helper UI murni (bukan algoritma): sinkronkan chip aktif
+function syncFlatChips(active) {
+    document.querySelectorAll('.flat-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.shape === active);
+    });
+}
+
 function updateFlatShape(type) {
     let svg = '', label = '', dims = '';
     if (type === 'sq') { svg = `<svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="2"/></svg>`; label = 'Persegi'; dims = 'Luas = s × s | Keliling = 4 × s'; }
@@ -4515,16 +4640,88 @@ function calcFlat() {
     setResult(res, steps); saveToHistory('Bangun Datar', res);
 }
 function renderSpace() {
-   
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-    document.getElementById('dynamic-inputs').innerHTML = `${mkSelect('space-type', 'Bangun Ruang', [{ v: 'cube', l: 'Kubus' }, { v: 'box', l: 'Balok' }, { v: 'sphere', l: 'Bola' }, { v: 'cyl', l: 'Tabung' }, { v: 'cone', l: 'Kerucut' }, { v: 'prism3', l: 'Prisma Segi 3' }, { v: 'prism4', l: 'Prisma Segi 4' }, { v: 'limas4', l: 'Limas Segi 4' }, { v: 'limas3', l: 'Limas Segi 3' }])}<div id="space-fields"></div>${mkBtn('calcSpace')}`;
+    const container = document.getElementById('dynamic-inputs');
+    if (!container) return;
+    const shapes = [
+        { v: 'cube', l: 'Kubus' },
+        { v: 'box', l: 'Balok' },
+        { v: 'sphere', l: 'Bola' },
+        { v: 'cyl', l: 'Tabung' },
+        { v: 'cone', l: 'Kerucut' },
+        { v: 'prism3', l: 'Prisma Segi 3' },
+        { v: 'prism4', l: 'Prisma Segi 4' },
+        { v: 'limas4', l: 'Limas Segi 4' },
+        { v: 'limas3', l: 'Limas Segi 3' }
+    ];
+    container.innerHTML = `
+        <div class="space-dashboard">
+            <div class="space-header-banner">
+                <div class="space-header-icon">🧊</div>
+                <div class="space-header-info">
+                    <div class="space-header-title">BANGUN RUANG</div>
+                    <div class="space-header-sub">Volume & Luas Permukaan • 9 Bangun • Visual 3D</div>
+                </div>
+                <div class="space-header-chip">V & LP = f(sisi)</div>
+            </div>
+            <div class="space-card">
+                <div class="space-card-header">
+                    <div class="space-card-icon">🧊</div>
+                    <div class="space-card-info">
+                        <div class="space-card-title">3D Shape Engine</div>
+                        <div class="space-card-formula">Volume • Luas Permukaan per bangun</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Bangun Ruang</label>
+                    <select id="space-type">
+                        ${shapes.map(s => `<option value="${s.v}">${s.l}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="space-chips">
+                    ${shapes.map(s => `<button type="button" class="space-chip" data-shape="${s.v}">${s.l}</button>`).join('')}
+                </div>
+                <div id="space-fields"></div>
+                <button type="button" class="btn-calc" id="space-calc-btn">Hitung</button>
+                <div class="space-note">
+                    Pilih bangun (dropdown atau chip) → isi dimensi → Hitung.<br>
+                    Visual 3D interaktif tampil di panel tengah (drag untuk memutar).
+                </div>
+            </div>
+        </div>
+    `;
+    // ✅ bind aman pakai addEventListener (anti bug "tidak bisa dipencet")
+    document.getElementById('space-type').addEventListener('change', function () {
+        updateSpaceFields();
+        updateSpaceShape3D(this.value);
+        syncSpaceChips(this.value);
+    });
+    const btn = document.getElementById('space-calc-btn');
+    if (btn) btn.addEventListener('click', calcSpace);
+    container.querySelectorAll('.space-chip').forEach(ch => {
+        ch.addEventListener('click', function () {
+            const sel = document.getElementById('space-type');
+            if (!sel) return;
+            sel.value = ch.dataset.shape;
+            updateSpaceFields();
+            updateSpaceShape3D(ch.dataset.shape);
+            syncSpaceChips(ch.dataset.shape);
+        });
+    });
     updateSpaceFields();
     document.getElementById('svg-shape-container').classList.add('hidden');
     document.getElementById('chart-container').classList.add('hidden');
     document.getElementById('three-container').classList.remove('hidden');
     setTimeout(() => { initThreeJS(); updateSpaceShape3D('cube'); }, 100);
-    document.getElementById('space-type').onchange = function () { updateSpaceFields(); updateSpaceShape3D(this.value); };
+    syncSpaceChips('cube');
+}
+
+// Helper UI murni (bukan algoritma): sinkronkan chip aktif
+function syncSpaceChips(active) {
+    document.querySelectorAll('.space-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.shape === active);
+    });
 }
 
 function updateSpaceFields() {
@@ -4845,26 +5042,19 @@ const ALGEBRA_EPS = 1e-12;
 function renderAlgebra() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const threeContainer = document.getElementById('three-container');
     if (threeContainer) threeContainer.classList.add('hidden');
-
     const svgContainer = document.getElementById('svg-shape-container');
     if (svgContainer) svgContainer.classList.add('hidden');
-
     const chartContainer = document.getElementById('chart-container');
     if (chartContainer) chartContainer.classList.add('hidden');
-
     const middlePanel = document.getElementById('middle-panel');
     if (middlePanel) middlePanel.classList.add('hidden');
-
     const layout = document.querySelector('.calc-layout');
     if (layout) layout.classList.remove('root-layout');
-
     const resultPanel = document.querySelector('.result-panel');
     if (resultPanel) {
         resultPanel.classList.remove('hidden', 'geo-3d-active');
-
         if (!document.getElementById('result-value')) {
             resultPanel.style.cssText = '';
             resultPanel.innerHTML = `
@@ -4901,10 +5091,8 @@ function renderAlgebra() {
             `;
         }
     }
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     const tabs = [
         { id: 'operasi', label: 'Operasi' },
         { id: 'faktor', label: 'Faktorisasi' },
@@ -4912,25 +5100,36 @@ function renderAlgebra() {
         { id: 'spldv', label: 'SPLDV' },
         { id: 'kuadrat', label: 'Kuadrat' }
     ];
-
     container.innerHTML = `
         <div class="algebra-dashboard">
+            <div class="alg-header-banner">
+                <div class="alg-header-icon">x</div>
+                <div class="alg-header-info">
+                    <div class="alg-header-title">ALJABAR</div>
+                    <div class="alg-header-sub">Operasi • Faktorisasi • PLSV • SPLDV • Kuadrat</div>
+                </div>
+                <div class="alg-header-chip">ax² + bx + c = 0</div>
+            </div>
             <div class="algebra-tabs">
                 ${tabs.map(t => `
                     <button type="button"
                             class="algebra-tab-btn ${t.id === currentAlgebraTab ? 'active' : ''}"
-                            data-tab="${t.id}"
-                            onclick="switchAlgebraTab('${t.id}')">
+                            data-tab="${t.id}">
                         ${t.label}
                     </button>
                 `).join('')}
             </div>
-
             <div id="algebra-content">
                 ${getAlgebraTabHTML()}
             </div>
         </div>
     `;
+    // ✅ FIX gaya lama: bind tab pakai addEventListener, anti bug "tidak bisa dipencet"
+    container.querySelectorAll('.algebra-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchAlgebraTab(btn.dataset.tab);
+        });
+    });
 }
 
 function switchAlgebraTab(tab) {
@@ -4947,116 +5146,143 @@ function switchAlgebraTab(tab) {
 function getAlgebraTabHTML() {
     if (currentAlgebraTab === 'operasi') {
         return `
-            <div class="input-group">
-                <label>Operasi</label>
-                <select id="alg-op">
-                    <option value="add">Penjumlahan</option>
-                    <option value="sub">Pengurangan</option>
-                    <option value="mul">Perkalian</option>
-                    <option value="div">Pembagian</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Suku Banyak 1</label>
-                <input type="text" id="alg-expr1" placeholder="2x^2+3x-5">
-            </div>
-
-            <div class="input-group">
-                <label>Suku Banyak 2</label>
-                <input type="text" id="alg-expr2" placeholder="x-2">
-            </div>
-
-            <button class="btn-calc" onclick="calcAlgebraOperation()">Hitung</button>
-
-            <div class="algebra-note">
-                Format yang didukung:<br>
-                <span class="algebra-example">3x^2+2x-1</span><br>
-                <span class="algebra-example">x-2</span><br>
-                <span class="algebra-example">-4x^3+5</span><br><br>
-                Catatan: tanda kurung belum didukung.
+            <div class="algebra-card">
+                <div class="algebra-card-header">
+                    <div class="algebra-card-icon">➕</div>
+                    <div class="algebra-card-info">
+                        <div class="algebra-card-title">Operasi Suku Banyak</div>
+                        <div class="algebra-card-formula">P(x) ± × ÷ Q(x)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operasi</label>
+                    <select id="alg-op">
+                        <option value="add">Penjumlahan</option>
+                        <option value="sub">Pengurangan</option>
+                        <option value="mul">Perkalian</option>
+                        <option value="div">Pembagian</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Suku Banyak 1</label>
+                    <input type="text" id="alg-expr1" placeholder="2x^2+3x-5">
+                </div>
+                <div class="input-group">
+                    <label>Suku Banyak 2</label>
+                    <input type="text" id="alg-expr2" placeholder="x-2">
+                </div>
+                <button class="btn-calc" onclick="calcAlgebraOperation()">Hitung</button>
+                <div class="algebra-note">
+                    Format yang didukung:<br>
+                    <span class="algebra-example">3x^2+2x-1</span>
+                    <span class="algebra-example">x-2</span>
+                    <span class="algebra-example">-4x^3+5</span><br><br>
+                    Catatan: tanda kurung belum didukung.
+                </div>
             </div>
         `;
     }
-
     if (currentAlgebraTab === 'faktor') {
         return `
-            <div class="input-group">
-                <label>Ekspresi / Persamaan</label>
-                <input type="text" id="alg-factor-expr" placeholder="x^2+5x+6">
-            </div>
-
-            <button class="btn-calc" onclick="calcAlgebraFactor()">Faktorkan</button>
-
-            <div class="algebra-note">
-                Contoh:<br>
-                <span class="algebra-example">x^2+5x+6</span><br>
-                <span class="algebra-example">x^2-9</span><br>
-                <span class="algebra-example">2x^2+5x+3</span><br>
-                <span class="algebra-example">x^2+5x+6=0</span>
+            <div class="algebra-card">
+                <div class="algebra-card-header">
+                    <div class="algebra-card-icon">🧩</div>
+                    <div class="algebra-card-info">
+                        <div class="algebra-card-title">Faktorisasi</div>
+                        <div class="algebra-card-formula">(x+p)(x+q)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Ekspresi / Persamaan</label>
+                    <input type="text" id="alg-factor-expr" placeholder="x^2+5x+6">
+                </div>
+                <button class="btn-calc" onclick="calcAlgebraFactor()">Faktorkan</button>
+                <div class="algebra-note">
+                    Contoh:<br>
+                    <span class="algebra-example">x^2+5x+6</span>
+                    <span class="algebra-example">x^2-9</span>
+                    <span class="algebra-example">2x^2+5x+3</span>
+                    <span class="algebra-example">x^2+5x+6=0</span>
+                </div>
             </div>
         `;
     }
-
     if (currentAlgebraTab === 'plsv') {
         return `
-            <div class="input-group">
-                <label>Persamaan Linear Satu Variabel</label>
-                <input type="text" id="alg-plsv-eq" placeholder="2x+5=11">
-            </div>
-
-            <button class="btn-calc" onclick="calcAlgebraPLSV()">Selesaikan</button>
-
-            <div class="algebra-note">
-                Contoh:<br>
-                <span class="algebra-example">2x+5=11</span><br>
-                <span class="algebra-example">3x-7=x+5</span><br>
-                <span class="algebra-example">5x=20</span>
+            <div class="algebra-card">
+                <div class="algebra-card-header">
+                    <div class="algebra-card-icon">⚖️</div>
+                    <div class="algebra-card-info">
+                        <div class="algebra-card-title">PLSV</div>
+                        <div class="algebra-card-formula">ax + b = c</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Persamaan Linear Satu Variabel</label>
+                    <input type="text" id="alg-plsv-eq" placeholder="2x+5=11">
+                </div>
+                <button class="btn-calc" onclick="calcAlgebraPLSV()">Selesaikan</button>
+                <div class="algebra-note">
+                    Contoh:<br>
+                    <span class="algebra-example">2x+5=11</span>
+                    <span class="algebra-example">3x-7=x+5</span>
+                    <span class="algebra-example">5x=20</span>
+                </div>
             </div>
         `;
     }
-
     if (currentAlgebraTab === 'spldv') {
         return `
-            <div class="input-group">
-                <label>Persamaan 1</label>
-                <input type="text" id="alg-spldv-eq1" placeholder="2x+3y=12">
-            </div>
-
-            <div class="input-group">
-                <label>Persamaan 2</label>
-                <input type="text" id="alg-spldv-eq2" placeholder="x-y=1">
-            </div>
-
-            <button class="btn-calc" onclick="calcAlgebraSPLDV()">Selesaikan</button>
-
-            <div class="algebra-note">
-                Contoh:<br>
-                <span class="algebra-example">2x+3y=12</span><br>
-                <span class="algebra-example">x-y=1</span><br><br>
-                Variabel yang didukung: x dan y.
+            <div class="algebra-card">
+                <div class="algebra-card-header">
+                    <div class="algebra-card-icon">🔗</div>
+                    <div class="algebra-card-info">
+                        <div class="algebra-card-title">SPLDV</div>
+                        <div class="algebra-card-formula">a₁x + b₁y = c₁</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Persamaan 1</label>
+                    <input type="text" id="alg-spldv-eq1" placeholder="2x+3y=12">
+                </div>
+                <div class="input-group">
+                    <label>Persamaan 2</label>
+                    <input type="text" id="alg-spldv-eq2" placeholder="x-y=1">
+                </div>
+                <button class="btn-calc" onclick="calcAlgebraSPLDV()">Selesaikan</button>
+                <div class="algebra-note">
+                    Contoh:<br>
+                    <span class="algebra-example">2x+3y=12</span>
+                    <span class="algebra-example">x-y=1</span><br><br>
+                    Variabel yang didukung: x dan y.
+                </div>
             </div>
         `;
     }
-
     if (currentAlgebraTab === 'kuadrat') {
         return `
-            <div class="input-group">
-                <label>Persamaan Kuadrat</label>
-                <input type="text" id="alg-quad-eq" placeholder="x^2-5x+6=0">
-            </div>
-
-            <button class="btn-calc" onclick="calcAlgebraQuadratic()">Selesaikan</button>
-
-            <div class="algebra-note">
-                Contoh:<br>
-                <span class="algebra-example">x^2-5x+6=0</span><br>
-                <span class="algebra-example">2x^2+4x-6</span><br>
-                <span class="algebra-example">x^2+4x+5=0</span>
+            <div class="algebra-card">
+                <div class="algebra-card-heder">
+                    <div class="algebra-card-icon">📈</div>
+                    <div class="algebra-card-info">
+                        <div class="algebra-card-title">Persamaan Kuadrat</div>
+                        <div class="algebra-card-formula">x = (−b ± √D) / 2a</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Persamaan Kuadrat</label>
+                    <input type="text" id="alg-quad-eq" placeholder="x^2-5x+6=0">
+                </div>
+                <button class="btn-calc" onclick="calcAlgebraQuadratic()">Selesaikan</button>
+                <div class="algebra-note">
+                    Contoh:<br>
+                    <span class="algebra-example">x^2-5x+6=0</span>
+                    <span class="algebra-example">2x^2+4x-6</span>
+                    <span class="algebra-example">x^2+4x+5=0</span>
+                </div>
             </div>
         `;
     }
-
     return '';
 }
 
@@ -6115,29 +6341,64 @@ function formatBigNumber(value) {
 }
 
 function renderKPK() {
-    document.getElementById('dynamic-inputs').innerHTML = `
-        <div class="input-group">
-            <label>Angka (pisahkan dengan spasi)</label>
-            <input type="text" id="kpk-data" placeholder="12 18 24">
+    const container = document.getElementById('dynamic-inputs');
+    if (!container) return;
+    container.innerHTML = `
+        <div class="kpk-dashboard">
+            <div class="kpk-header-banner">
+                <div class="kpk-header-icon">#</div>
+                <div class="kpk-header-info">
+                    <div class="kpk-header-title">KPK / FPB</div>
+                    <div class="kpk-header-sub">Faktor Prima • Pohon Faktor • Multi-Angka</div>
+                </div>
+                <div class="kpk-header-chip">N = ∏ p^e</div>
+            </div>
+            <div class="kpk-card">
+                <div class="kpk-card-header">
+                    <div class="kpk-card-icon">🌳</div>
+                    <div class="kpk-card-info">
+                        <div class="kpk-card-title">Factor Tree Engine</div>
+                        <div class="kpk-card-formula">FPB = ∏ p^min • KPK = ∏ p^max</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Angka (pisahkan dengan spasi)</label>
+                    <input type="text" id="kpk-data" placeholder="12 18 24">
+                </div>
+                <button type="button" class="btn-calc" id="kpk-calc-btn">Hitung FPB & KPK</button>
+                <div class="kpk-note">
+                    Contoh cepat (klik untuk mengisi):<br>
+                    <button type="button" class="kpk-example" data-kpk="12 18">12 18</button>
+                    <button type="button" class="kpk-example" data-kpk="12 18 24">12 18 24</button>
+                    <button type="button" class="kpk-example" data-kpk="36 48 60">36 48 60</button>
+                    <button type="button" class="kpk-example" data-kpk="7 14 21 28">7 14 21 28</button>
+                    <br><br>
+                    Pohon faktor setiap angka akan muncul di panel kanan.
+                </div>
+            </div>
         </div>
-        <button class="btn-calc" onclick="calcKPK()">Hitung FPB & KPK</button>
     `;
-
+    // ✅ FIX gaya lama: bind pakai addEventListener, anti bug "tidak bisa dipencet"
+    const btn = document.getElementById('kpk-calc-btn');
+    if (btn) btn.addEventListener('click', calcKPK);
+    container.querySelectorAll('.kpk-example').forEach(ch => {
+        ch.addEventListener('click', function () {
+            const inp = document.getElementById('kpk-data');
+            if (inp) { inp.value = ch.dataset.kpk; inp.focus(); }
+        });
+    });
+    // Panel kanan (pohon faktor) — id kpk-tree WAJIB tetap
     const resultPanel = document.querySelector('.result-panel');
     if (!resultPanel) return;
-
     resultPanel.classList.remove('hidden');
     resultPanel.style.overflow = 'auto';
-
     resultPanel.innerHTML = `
         <div class="result-header">
             <div class="result-label">Pohon Faktor</div>
         </div>
-
         <div class="result-content kpk-tree-content" id="kpk-tree">
             <div class="kpk-empty">Masukkan minimal 2 angka, lalu tekan Hitung.</div>
         </div>
-
         <div class="result-footer">
             <span>Jarvis Engine•v3.0</span>
         </div>
@@ -6212,22 +6473,16 @@ const MATRIX_EPS = 1e-10;
 function renderMatrix() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const threeContainer = document.getElementById('three-container');
     if (threeContainer) threeContainer.classList.add('hidden');
-
     const svgContainer = document.getElementById('svg-shape-container');
     if (svgContainer) svgContainer.classList.add('hidden');
-
     const chartContainer = document.getElementById('chart-container');
     if (chartContainer) chartContainer.classList.add('hidden');
-
     const middlePanel = document.getElementById('middle-panel');
     if (middlePanel) middlePanel.classList.add('hidden');
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     const tabs = [
         { id: 'operasi', label: 'Operasi' },
         { id: 'detinv', label: 'Det & Invers' },
@@ -6235,26 +6490,36 @@ function renderMatrix() {
         { id: 'vektor', label: 'Vektor' },
         { id: 'properti', label: 'Properti' }
     ];
-
     container.innerHTML = `
         <div class="matrix-dashboard">
+            <div class="mtx-header-banner">
+                <div class="mtx-header-icon">[ ]</div>
+                <div class="mtx-header-info">
+                    <div class="mtx-header-title">MATRIKS & VEKTOR</div>
+                    <div class="mtx-header-sub">Operasi • Det & Invers • SPL • Vektor • Properti</div>
+                </div>
+                <div class="mtx-header-chip">A·x = b</div>
+            </div>
             <div class="matrix-tabs">
                 ${tabs.map(t => `
                     <button type="button"
                             class="matrix-tab-btn ${t.id === currentMatrixTab ? 'active' : ''}"
-                            data-tab="${t.id}"
-                            onclick="switchMatrixTab('${t.id}')">
+                            data-tab="${t.id}">
                         ${t.label}
                     </button>
                 `).join('')}
             </div>
-
             <div id="matrix-content">
                 ${getMatrixTabHTML()}
             </div>
         </div>
     `;
-
+    // ✅ ANTI-BUG: binding langsung (backup kedua)
+    container.querySelectorAll('.matrix-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchMatrixTab(btn.dataset.tab);
+        });
+    });
     if (currentMatrixTab === 'operasi') updateMatrixOperationFields();
     if (currentMatrixTab === 'spl') updateSPLFields();
     if (currentMatrixTab === 'vektor') updateVectorFields();
@@ -6262,14 +6527,11 @@ function renderMatrix() {
 
 function switchMatrixTab(tab) {
     currentMatrixTab = tab;
-
     const content = document.getElementById('matrix-content');
     if (content) content.innerHTML = getMatrixTabHTML();
-
     document.querySelectorAll('.matrix-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
     });
-
     if (tab === 'operasi') updateMatrixOperationFields();
     if (tab === 'spl') updateSPLFields();
     if (tab === 'vektor') updateVectorFields();
@@ -6278,128 +6540,154 @@ function switchMatrixTab(tab) {
 function getMatrixTabHTML() {
     if (currentMatrixTab === 'operasi') {
         return `
-            <div class="input-group">
-                <label>Operasi</label>
-                <select id="mat-op" onchange="updateMatrixOperationFields()">
-                    <option value="add">A + B</option>
-                    <option value="sub">A − B</option>
-                    <option value="mul">A × B</option>
-                    <option value="scalar">k × A</option>
-                    <option value="transpose">Transpose A</option>
-                    <option value="power">A^n</option>
-                </select>
-            </div>
-
-            <div id="mat-op-fields"></div>
-
-            <button class="btn-calc" onclick="calcMatrixOperation()">Hitung</button>
-
-            <div class="matrix-note">
-                Format matriks:<br>
-                <span class="matrix-example">1 2 3; 4 5 6</span><br>
-                atau pakai Enter untuk baris baru.<br><br>
-                Kolom dipisahkan spasi atau koma.<br>
-                Baris dipisahkan titik koma atau Enter.<br>
-                Desimal menggunakan titik.
+            <div class="mtx-card">
+                <div class="mtx-card-header">
+                    <div class="mtx-card-icon">➕</div>
+                    <div class="mtx-card-info">
+                        <div class="mtx-card-title">Operasi Matriks</div>
+                        <div class="mtx-card-formula">A+B, A−B, A×B, k·A, Aᵀ, Aⁿ</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operasi</label>
+                    <select id="mat-op" onchange="updateMatrixOperationFields()">
+                        <option value="add">A + B</option>
+                        <option value="sub">A − B</option>
+                        <option value="mul">A × B</option>
+                        <option value="scalar">k × A</option>
+                        <option value="transpose">Transpose A</option>
+                        <option value="power">A^n</option>
+                    </select>
+                </div>
+                <div id="mat-op-fields"></div>
+                <button class="btn-calc" onclick="calcMatrixOperation()">Hitung</button>
+                <div class="matrix-note">
+                    Format matriks:<br>
+                    <span class="matrix-example">1 2 3; 4 5 6</span><br>
+                    atau pakai Enter untuk baris baru.<br><br>
+                    Kolom dipisahkan spasi atau koma.<br>
+                    Baris dipisahkan titik koma atau Enter.<br>
+                    Desimal menggunakan titik.
+                </div>
             </div>
         `;
     }
-
     if (currentMatrixTab === 'detinv') {
         return `
-            <div class="input-group">
-                <label>Mode</label>
-                <select id="mat-di-mode">
-                    <option value="det">Determinan</option>
-                    <option value="inv">Invers</option>
-                    <option value="both">Determinan + Invers</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Matriks Persegi</label>
-                <textarea id="mat-di-a" class="matrix-textarea" placeholder="1 2; 3 4"></textarea>
-            </div>
-
-            <button class="btn-calc" onclick="calcDetInv()">Hitung</button>
-
-            <div class="matrix-note">
-                Contoh:<br>
-                <span class="matrix-example">1 2; 3 4</span><br>
-                <span class="matrix-example">2 0 1; 1 3 2; 1 1 1</span><br><br>
-                Invers hanya ada jika determinan ≠ 0.
+            <div class="mtx-card">
+                <div class="mtx-card-header">
+                    <div class="mtx-card-icon">🧮</div>
+                    <div class="mtx-card-info">
+                        <div class="mtx-card-title">Determinan & Invers</div>
+                        <div class="mtx-card-formula">det(A) • A⁻¹</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Mode</label>
+                    <select id="mat-di-mode">
+                        <option value="det">Determinan</option>
+                        <option value="inv">Invers</option>
+                        <option value="both">Determinan + Invers</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Matriks Persegi</label>
+                    <textarea id="mat-di-a" class="matrix-textarea" placeholder="1 2; 3 4"></textarea>
+                </div>
+                <button class="btn-calc" onclick="calcDetInv()">Hitung</button>
+                <div class="matrix-note">
+                    Contoh:<br>
+                    <span class="matrix-example">1 2; 3 4</span><br>
+                    <span class="matrix-example">2 0 1; 1 3 2; 1 1 1</span><br><br>
+                    Invers hanya ada jika determinan ≠ 0.
+                </div>
             </div>
         `;
     }
-
     if (currentMatrixTab === 'spl') {
         return `
-            <div class="input-group">
-                <label>Mode Input</label>
-                <select id="spl-mode" onchange="updateSPLFields()">
-                    <option value="augmented">Matriks Augmented [A|b]</option>
-                    <option value="ab">Matriks A dan Vektor b</option>
-                </select>
-            </div>
-
-            <div id="spl-fields"></div>
-
-            <button class="btn-calc" onclick="calcSPL()">Selesaikan</button>
-
-            <div class="matrix-note">
-                Contoh augmented:<br>
-                <span class="matrix-example">2 1 | 5; 1 3 | 10</span><br><br>
-                Contoh A dan b:<br>
-                A = <span class="matrix-example">2 1; 1 3</span><br>
-                b = <span class="matrix-example">5; 10</span>
+            <div class="mtx-card">
+                <div class="mtx-card-header">
+                    <div class="mtx-card-icon">🔗</div>
+                    <div class="mtx-card-info">
+                        <div class="mtx-card-title">Sistem Persamaan Linear</div>
+                        <div class="mtx-card-formula">A·x = b</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Mode Input</label>
+                    <select id="spl-mode" onchange="updateSPLFields()">
+                        <option value="augmented">Matriks Augmented [A|b]</option>
+                        <option value="ab">Matriks A dan Vektor b</option>
+                    </select>
+                </div>
+                <div id="spl-fields"></div>
+                <button class="btn-calc" onclick="calcSPL()">Selesaikan</button>
+                <div class="matrix-note">
+                    Contoh augmented:<br>
+                    <span class="matrix-example">2 1 | 5; 1 3 | 10</span><br><br>
+                    Contoh A dan b:<br>
+                    A = <span class="matrix-example">2 1; 1 3</span><br>
+                    b = <span class="matrix-example">5; 10</span>
+                </div>
             </div>
         `;
     }
-
     if (currentMatrixTab === 'vektor') {
         return `
-            <div class="input-group">
-                <label>Operasi Vektor</label>
-                <select id="vec-op" onchange="updateVectorFields()">
-                    <option value="magnitude">Panjang Vektor |A|</option>
-                    <option value="normalize">Normalisasi A</option>
-                    <option value="dot">Dot Product A · B</option>
-                    <option value="cross">Cross Product A × B (3D)</option>
-                    <option value="angle">Sudut antara A dan B</option>
-                    <option value="projection">Proyeksi A pada B</option>
-                </select>
-            </div>
-
-            <div id="vec-fields"></div>
-
-            <button class="btn-calc" onclick="calcVector()">Hitung</button>
-
-            <div class="matrix-note">
-                Format vektor:<br>
-                <span class="matrix-example">1, 2, 3</span><br>
-                <span class="matrix-example">4 5 6</span><br>
-                <span class="matrix-example">(2, -1, 5)</span>
+            <div class="mtx-card">
+                <div class="mtx-card-header">
+                    <div class="mtx-card-icon">🧭</div>
+                    <div class="mtx-card-info">
+                        <div class="mtx-card-title">Vektor</div>
+                        <div class="mtx-card-formula">|A|, A·B, A×B, θ, proyeksi</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operasi Vektor</label>
+                    <select id="vec-op" onchange="updateVectorFields()">
+                        <option value="magnitude">Panjang Vektor |A|</option>
+                        <option value="normalize">Normalisasi A</option>
+                        <option value="dot">Dot Product A · B</option>
+                        <option value="cross">Cross Product A × B (3D)</option>
+                        <option value="angle">Sudut antara A dan B</option>
+                        <option value="projection">Proyeksi A pada B</option>
+                    </select>
+                </div>
+                <div id="vec-fields"></div>
+                <button class="btn-calc" onclick="calcVector()">Hitung</button>
+                <div class="matrix-note">
+                    Format vektor:<br>
+                    <span class="matrix-example">1, 2, 3</span><br>
+                    <span class="matrix-example">4 5 6</span><br>
+                    <span class="matrix-example">(2, -1, 5)</span>
+                </div>
             </div>
         `;
     }
-
     if (currentMatrixTab === 'properti') {
         return `
-            <div class="input-group">
-                <label>Matriks</label>
-                <textarea id="mat-prop-a" class="matrix-textarea" placeholder="1 0; 0 1"></textarea>
-            </div>
-
-            <button class="btn-calc" onclick="calcMatrixProperties()">Analisis</button>
-
-            <div class="matrix-note">
-                Analisis meliputi:<br>
-                ordo, trace, determinan, rank, norm Frobenius,<br>
-                matriks persegi, diagonal, identitas, simetris, singular.
+            <div class="mtx-card">
+                <div class="mtx-card-header">
+                    <div class="mtx-card-icon">📋</div>
+                    <div class="mtx-card-info">
+                        <div class="mtx-card-title">Properti Matriks</div>
+                        <div class="mtx-card-formula">trace • rank • norm Frobenius</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Matriks</label>
+                    <textarea id="mat-prop-a" class="matrix-textarea" placeholder="1 0; 0 1"></textarea>
+                </div>
+                <button class="btn-calc" onclick="calcMatrixProperties()">Analisis</button>
+                <div class="matrix-note">
+                    Analisis meliputi:<br>
+                    ordo, trace, determinan, rank, norm Frobenius,<br>
+                    matriks persegi, diagonal, identitas, simetris, singular.
+                </div>
             </div>
         `;
     }
-
     return '';
 }
 
@@ -7266,24 +7554,17 @@ let currentCalcTab = 'limit';
 function renderCalc() {
     const oldStatsCards = document.querySelector('.stats-cards-wrapper');
     if (oldStatsCards) oldStatsCards.remove();
-
     const threeContainer = document.getElementById('three-container');
     if (threeContainer) threeContainer.classList.add('hidden');
-
     const svgContainer = document.getElementById('svg-shape-container');
     if (svgContainer) svgContainer.classList.add('hidden');
-
     const chartContainer = document.getElementById('chart-container');
     if (chartContainer) chartContainer.classList.add('hidden');
-
     const middlePanel = document.getElementById('middle-panel');
     if (middlePanel) middlePanel.classList.add('hidden');
-
     calcEnsureResultPanel();
-
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
     const tabs = [
         { id: 'limit', label: 'Limit' },
         { id: 'turunan', label: 'Turunan' },
@@ -7291,216 +7572,241 @@ function renderCalc() {
         { id: 'aplikasi', label: 'Aplikasi' },
         { id: 'taylor', label: 'Taylor' }
     ];
-
     container.innerHTML = `
         <div class="calc-dashboard">
+            <div class="clc-header-banner">
+                <div class="clc-header-icon">∫</div>
+                <div class="clc-header-info">
+                    <div class="clc-header-title">KALKULUS</div>
+                    <div class="clc-header-sub">Limit • Turunan • Integral • Aplikasi • Taylor</div>
+                </div>
+                <div class="clc-header-chip">d/dx ∫ f(x) dx = f(x)</div>
+            </div>
             <div class="calc-tabs">
                 ${tabs.map(t => `
                     <button type="button"
                             class="calc-tab-btn ${t.id === currentCalcTab ? 'active' : ''}"
-                            data-tab="${t.id}"
-                            onclick="switchCalcTab('${t.id}')">
+                            data-tab="${t.id}">
                         ${t.label}
                     </button>
                 `).join('')}
             </div>
-
             <div id="calc-content">
                 ${getCalcTabHTML()}
             </div>
         </div>
     `;
-
+    // ✅ ANTI-BUG: binding tab langsung di sini
+    container.querySelectorAll('.calc-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchCalcTab(btn.dataset.tab);
+        });
+    });
     if (currentCalcTab === 'aplikasi') updateCalcAppFields();
 }
 
 function switchCalcTab(tab) {
     currentCalcTab = tab;
-
     const content = document.getElementById('calc-content');
     if (content) content.innerHTML = getCalcTabHTML();
-
     document.querySelectorAll('.calc-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
     });
-
     if (tab === 'aplikasi') updateCalcAppFields();
 }
 
 function getCalcTabHTML() {
     if (currentCalcTab === 'limit') {
         return `
-            <div class="input-group">
-                <label>Fungsi f(x)</label>
-                <input type="text" id="calc-limit-expr" placeholder="sin(x)/x">
-            </div>
-
-            <div class="input-group">
-                <label>x mendekati</label>
-                <input type="text" id="calc-limit-a" placeholder="0">
-            </div>
-
-            <div class="input-group">
-                <label>Arah Limit</label>
-                <select id="calc-limit-dir">
-                    <option value="two">Dua Arah</option>
-                    <option value="left">Limit Kiri</option>
-                    <option value="right">Limit Kanan</option>
-                </select>
-            </div>
-
-            <button class="btn-calc" onclick="calcLimit()">Hitung Limit</button>
-
-            <div class="calc-note">
-                Contoh fungsi:<br>
-                <span class="calc-example">sin(x)/x</span><br>
-                <span class="calc-example">(x^2-1)/(x-1)</span><br>
-                <span class="calc-example">exp(x)</span><br>
-                <span class="calc-example">1/x</span><br><br>
-                Konstanta yang didukung: <span class="calc-example">pi</span>, <span class="calc-example">e</span>
+            <div class="clc-card">
+                <div class="clc-card-header">
+                    <div class="clc-card-icon">∞</div>
+                    <div class="clc-card-info">
+                        <div class="clc-card-title">Limit Fungsi</div>
+                        <div class="clc-card-formula">lim x→a f(x)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi f(x)</label>
+                    <input type="text" id="calc-limit-expr" placeholder="sin(x)/x">
+                </div>
+                <div class="input-group">
+                    <label>x mendekati</label>
+                    <input type="text" id="calc-limit-a" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label>Arah Limit</label>
+                    <select id="calc-limit-dir">
+                        <option value="two">Dua Arah</option>
+                        <option value="left">Limit Kiri</option>
+                        <option value="right">Limit Kanan</option>
+                    </select>
+                </div>
+                <button class="btn-calc" onclick="calcLimit()">Hitung Limit</button>
+                <div class="calc-note">
+                    Contoh fungsi:<br>
+                    <span class="calc-example">sin(x)/x</span>
+                    <span class="calc-example">(x^2-1)/(x-1)</span>
+                    <span class="calc-example">exp(x)</span>
+                    <span class="calc-example">1/x</span><br><br>
+                    Konstanta yang didukung: <span class="calc-example">pi</span>, <span class="calc-example">e</span>
+                </div>
             </div>
         `;
     }
-
     if (currentCalcTab === 'turunan') {
         return `
-            <div class="input-group">
-                <label>Fungsi f(x)</label>
-                <input type="text" id="calc-deriv-expr" placeholder="x^2 + 3x">
-            </div>
-
-            <div class="input-group">
-                <label>Titik x = a</label>
-                <input type="text" id="calc-deriv-a" placeholder="2">
-            </div>
-
-            <button class="btn-calc" onclick="calcDerivative()">Hitung Turunan</button>
-
-            <div class="calc-note">
-                Hasil meliputi:<br>
-                - f(a)<br>
-                - f'(a)<br>
-                - f''(a)<br>
-                - garis singgung<br>
-                - klasifikasi titik<br><br>
-                Contoh: <span class="calc-example">x^3 - 2x + 1</span>
+            <div class="clc-card">
+                <div class="clc-card-header">
+                    <div class="clc-card-icon">📉</div>
+                    <div class="clc-card-info">
+                        <div class="clc-card-title">Turunan Numerik</div>
+                        <div class="clc-card-formula">f'(a) ≈ (f(a+h) − f(a−h)) / 2h</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi f(x)</label>
+                    <input type="text" id="calc-deriv-expr" placeholder="x^2 + 3x">
+                </div>
+                <div class="input-group">
+                    <label>Titik x = a</label>
+                    <input type="text" id="calc-deriv-a" placeholder="2">
+                </div>
+                <button class="btn-calc" onclick="calcDerivative()">Hitung Turunan</button>
+                <div class="calc-note">
+                    Hasil meliputi:<br>
+                    - f(a)<br>
+                    - f'(a)<br>
+                    - f''(a)<br>
+                    - garis singgung<br>
+                    - klasifikasi titik<br><br>
+                    Contoh: <span class="calc-example">x^3 - 2x + 1</span>
+                </div>
             </div>
         `;
     }
-
     if (currentCalcTab === 'integral') {
         return `
-            <div class="input-group">
-                <label>Fungsi f(x)</label>
-                <input type="text" id="calc-int-expr" placeholder="x^2">
-            </div>
-
-            <div class="input-group">
-                <label>Batas bawah a</label>
-                <input type="text" id="calc-int-a" placeholder="0">
-            </div>
-
-            <div class="input-group">
-                <label>Batas atas b</label>
-                <input type="text" id="calc-int-b" placeholder="1">
-            </div>
-
-            <div class="input-group">
-                <label>Metode Numerik</label>
-                <select id="calc-int-method">
-                    <option value="simpson">Simpson</option>
-                    <option value="trapezoid">Trapesium</option>
-                    <option value="midpoint">Titik Tengah</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Jumlah Subinterval</label>
-                <select id="calc-int-n">
-                    <option value="100">100</option>
-                    <option value="500">500</option>
-                    <option value="1000" selected>1000</option>
-                    <option value="5000">5000</option>
-                </select>
-            </div>
-
-            <button class="btn-calc" onclick="calcIntegral()">Hitung Integral</button>
-
-            <div class="calc-note">
-                Integral dihitung secara numerik.<br><br>
-                Contoh:<br>
-                <span class="calc-example">x^2</span><br>
-                <span class="calc-example">sin(x)</span><br>
-                <span class="calc-example">exp(-x^2)</span>
+            <div class="clc-card">
+                <div class="clc-card-header">
+                    <div class="clc-card-icon">∫</div>
+                    <div class="clc-card-info">
+                        <div class="clc-card-title">Integral Tentu</div>
+                        <div class="clc-card-formula">∫ₐᵇ f(x) dx</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi f(x)</label>
+                    <input type="text" id="calc-int-expr" placeholder="x^2">
+                </div>
+                <div class="input-group">
+                    <label>Batas bawah a</label>
+                    <input type="text" id="calc-int-a" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label>Batas atas b</label>
+                    <input type="text" id="calc-int-b" placeholder="1">
+                </div>
+                <div class="input-group">
+                    <label>Metode Numerik</label>
+                    <select id="calc-int-method">
+                        <option value="simpson">Simpson</option>
+                        <option value="trapezoid">Trapesium</option>
+                        <option value="midpoint">Titik Tengah</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Jumlah Subinterval</label>
+                    <select id="calc-int-n">
+                        <option value="100">100</option>
+                        <option value="500">500</option>
+                        <option value="1000" selected>1000</option>
+                        <option value="5000">5000</option>
+                    </select>
+                </div>
+                <button class="btn-calc" onclick="calcIntegral()">Hitung Integral</button>
+                <div class="calc-note">
+                    Integral dihitung secara numerik.<br><br>
+                    Contoh:<br>
+                    <span class="calc-example">x^2</span>
+                    <span class="calc-example">sin(x)</span>
+                    <span class="calc-example">exp(-x^2)</span>
+                </div>
             </div>
         `;
     }
-
     if (currentCalcTab === 'aplikasi') {
         return `
-            <div class="input-group">
-                <label>Mode Aplikasi Turunan</label>
-                <select id="calc-app-mode" onchange="updateCalcAppFields()">
-                    <option value="titik">Analisis Titik & Garis Singgung</option>
-                    <option value="ekstrem">Maksimum & Minimum pada Interval</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label>Fungsi f(x)</label>
-                <input type="text" id="calc-app-expr" placeholder="x^3 - 3x">
-            </div>
-
-            <div id="calc-app-fields"></div>
-
-            <button class="btn-calc" onclick="calcApplication()">Hitung</button>
-
-            <div class="calc-note">
-                Mode analisis titik menghitung:<br>
-                - f'(a), f''(a)<br>
-                - naik/turun<br>
-                - cekung ke atas/bawah<br>
-                - garis singgung<br><br>
-                Mode ekstrem mencari nilai maksimum dan minimum pada interval [a, b].
+            <div class="clc-card">
+                <div class="clc-card-header">
+                    <div class="clc-card-icon">🎯</div>
+                    <div class="clc-card-info">
+                        <div class="clc-card-title">Aplikasi Turunan</div>
+                        <div class="clc-card-formula">y = f(a) + f'(a)(x − a)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Mode Aplikasi Turunan</label>
+                    <select id="calc-app-mode" onchange="updateCalcAppFields()">
+                        <option value="titik">Analisis Titik & Garis Singgung</option>
+                        <option value="ekstrem">Maksimum & Minimum pada Interval</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi f(x)</label>
+                    <input type="text" id="calc-app-expr" placeholder="x^3 - 3x">
+                </div>
+                <div id="calc-app-fields"></div>
+                <button class="btn-calc" onclick="calcApplication()">Hitung</button>
+                <div class="calc-note">
+                    Mode analisis titik menghitung:<br>
+                    - f'(a), f''(a)<br>
+                    - naik/turun<br>
+                    - cekung ke atas/bawah<br>
+                    - garis singgung<br><br>
+                    Mode ekstrem mencari nilai maksimum dan minimum pada interval [a, b].
+                </div>
             </div>
         `;
     }
-
     if (currentCalcTab === 'taylor') {
         return `
-            <div class="input-group">
-                <label>Fungsi f(x)</label>
-                <input type="text" id="calc-taylor-expr" placeholder="exp(x)">
-            </div>
-
-            <div class="input-group">
-                <label>Pusat a</label>
-                <input type="text" id="calc-taylor-a" placeholder="0">
-            </div>
-
-            <div class="input-group">
-                <label>Orde Taylor</label>
-                <input type="text" id="calc-taylor-order" placeholder="4">
-            </div>
-
-            <div class="input-group">
-                <label>Evaluasi pada x</label>
-                <input type="text" id="calc-taylor-x" placeholder="0.5">
-            </div>
-
-            <button class="btn-calc" onclick="calcTaylor()">Hitung Taylor</button>
-
-            <div class="calc-note">
-                Deret Taylor dihitung sebagai hampiran numerik di sekitar pusat a.<br><br>
-                Contoh:<br>
-                <span class="calc-example">exp(x)</span><br>
-                <span class="calc-example">sin(x)</span><br>
-                <span class="calc-example">cos(x)</span><br>
-                <span class="calc-example">ln(1+x)</span>
+            <div class="clc-card">
+                <div class="clc-card-header">
+                    <div class="clc-card-icon">🧮</div>
+                    <div class="clc-card-info">
+                        <div class="clc-card-title">Deret Taylor</div>
+                        <div class="clc-card-formula">P(x) = Σ cₖ (x − a)ᵏ</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fungsi f(x)</label>
+                    <input type="text" id="calc-taylor-expr" placeholder="exp(x)">
+                </div>
+                <div class="input-group">
+                    <label>Pusat a</label>
+                    <input type="text" id="calc-taylor-a" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label>Orde Taylor</label>
+                    <input type="text" id="calc-taylor-order" placeholder="4">
+                </div>
+                <div class="input-group">
+                    <label>Evaluasi pada x</label>
+                    <input type="text" id="calc-taylor-x" placeholder="0.5">
+                </div>
+                <button class="btn-calc" onclick="calcTaylor()">Hitung Taylor</button>
+                <div class="calc-note">
+                    Deret Taylor dihitung sebagai hampiran numerik di sekitar pusat a.<br><br>
+                    Contoh:<br>
+                    <span class="calc-example">exp(x)</span>
+                    <span class="calc-example">sin(x)</span>
+                    <span class="calc-example">cos(x)</span>
+                    <span class="calc-example">ln(1+x)</span>
+                </div>
             </div>
         `;
     }
-
     return '';
 }
 
@@ -10092,29 +10398,51 @@ function closeGeometryModal() {
 function renderGeometryCalculator() {
     const container = document.getElementById('dynamic-inputs');
     if (!container) return;
-
-  
-    let html = `
-        <div class="geo-calculator-container">
-            <div class="geo-content-area" id="geo-content">
-                ${getGeoContentHTML()}
+    const modules = [
+        { id: 'distance', label: 'Distance' },
+        { id: 'midpoint', label: 'Midpoint' },
+        { id: 'others', label: 'Others' }
+    ];
+    container.innerHTML = `
+        <div class="geo-dashboard">
+            <div class="geo-header-banner">
+                <div class="geo-header-icon">📐</div>
+                <div class="geo-header-info">
+                    <div class="geo-header-title">GEOMETRY</div>
+                    <div class="geo-header-sub">Distance • Midpoint • Section • Slope • Point to Line</div>
+                </div>
+                <div class="geo-header-chip">d = √(Σ(x₂−x₁)²)</div>
+            </div>
+            <div class="geo-tabs">
+                ${modules.map(m => `
+                    <button type="button"
+                            class="geo-tab-btn ${m.id === currentGeoModule ? 'active' : ''}"
+                            data-geo="${m.id}">
+                        ${m.label}
+                    </button>
+                `).join('')}
+            </div>
+            <div class="geo-card">
+                <div class="geo-content-area" id="geo-content">
+                    ${getGeoContentHTML()}
+                </div>
             </div>
         </div>
     `;
-    container.innerHTML = html;
-
-    
+    // ✅ FIX gaya lama: bind tab pakai addEventListener, anti bug "tidak bisa dipencet"
+    container.querySelectorAll('.geo-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            switchGeoModule(btn.dataset.geo);
+        });
+    });
     if (currentGeoModule === 'distance') {
         setTimeout(() => updateDistanceInputs(), 50);
+    } else if (currentGeoModule === 'midpoint') {
+        setTimeout(() => {
+            window.currentMidDim = window.currentMidDim || '2';
+            updateMidpointInputs();
+        }, 50);
     }
-}
-if (currentGeoModule === 'distance') {
-    setTimeout(() => updateDistanceInputs(), 50);
-} else if (currentGeoModule === 'midpoint') {
-    setTimeout(() => {
-        window.currentMidDim = '2'; // Default 2D
-        updateMidpointInputs();
-    }, 50);
 }
 
 
@@ -10277,6 +10605,13 @@ function switchGeoModule(module) {
 function getGeoContentHTML() {
     if (currentGeoModule === 'distance') {
         return `
+            <div class="geo-card-header">
+                <div class="geo-card-icon">📏</div>
+                <div class="geo-card-info">
+                    <div class="geo-card-title">Distance</div>
+                    <div class="geo-card-formula">d = √(Σ(x₂−x₁)²)</div>
+                </div>
+            </div>
             <div class="geo-input-group">
                 <label>Pilih Dimensi</label>
                 <select id="geo-dist-dim" class="geo-input" onchange="updateDistanceInputs()">
@@ -10294,50 +10629,37 @@ function getGeoContentHTML() {
             </div>
         `;
     } else if (currentGeoModule === 'midpoint') {
+        const midDim = window.currentMidDim || '2';
         return `
-        <div class="geo-midpoint-enhanced">
-            <!-- HEADER DENGAN ICON -->
-            <div class="geo-mid-header">
-                <div class="geo-mid-icon">🎯</div>
-                <div class="geo-mid-title-area">
-                    <div class="geo-mid-title">Midpoint Calculator</div>
-                    <div class="geo-mid-subtitle">Temukan titik tengah antara 2 koordinat</div>
+            <div class="geo-card-header">
+                <div class="geo-card-icon">🎯</div>
+                <div class="geo-card-info">
+                    <div class="geo-card-title">Midpoint</div>
+                    <div class="geo-card-formula">M = ((x₁+x₂)/2, (y₁+y₂)/2, …)</div>
                 </div>
             </div>
-            
-            <!-- DIMENSION SELECTOR -->
             <div class="geo-mid-dim-selector">
                 <label class="geo-mid-dim-label">Pilih Dimensi</label>
                 <div class="geo-mid-dim-buttons">
-                    <button class="geo-mid-dim-btn active" onclick="switchMidDim('1')" data-dim="1">
-                        <span class="dim-icon">📏</span>
-                        <span class="dim-text">1D</span>
+                    <button class="geo-mid-dim-btn ${midDim === '1' ? 'active' : ''}" onclick="switchMidDim('1')" data-dim="1">
+                        <span class="dim-icon">📏</span><span class="dim-text">1D</span>
                     </button>
-                    <button class="geo-mid-dim-btn" onclick="switchMidDim('2')" data-dim="2">
-                        <span class="dim-icon">📐</span>
-                        <span class="dim-text">2D</span>
+                    <button class="geo-mid-dim-btn ${midDim === '2' ? 'active' : ''}" onclick="switchMidDim('2')" data-dim="2">
+                        <span class="dim-icon">📐</span><span class="dim-text">2D</span>
                     </button>
-                    <button class="geo-mid-dim-btn" onclick="switchMidDim('3')" data-dim="3">
-                        <span class="dim-icon">🧊</span>
-                        <span class="dim-text">3D</span>
+                    <button class="geo-mid-dim-btn ${midDim === '3' ? 'active' : ''}" onclick="switchMidDim('3')" data-dim="3">
+                        <span class="dim-icon">🧊</span><span class="dim-text">3D</span>
                     </button>
-                    <button class="geo-mid-dim-btn" onclick="switchMidDim('N')" data-dim="N">
-                        <span class="dim-icon">🔢</span>
-                        <span class="dim-text">N-D</span>
+                    <button class="geo-mid-dim-btn ${midDim === 'N' ? 'active' : ''}" onclick="switchMidDim('N')" data-dim="N">
+                        <span class="dim-icon">🔢</span><span class="dim-text">N-D</span>
                     </button>
                 </div>
             </div>
-            
-            <!-- DYNAMIC INPUTS -->
             <div id="geo-mid-dynamic-inputs" class="geo-mid-inputs-container"></div>
-            
-            <!-- CALCULATE BUTTON -->
             <button class="geo-calculate-btn geo-mid-calc-btn" onclick="calcGeoMidpoint()">
                 <span class="btn-icon">✨</span>
                 HITUNG TITIK TENGAH
             </button>
-            
-            <!-- RESULT BOX -->
             <div class="geo-result-box geo-mid-result-enhanced" id="geo-mid-result">
                 <div class="geo-result-title">HASIL PERHITUNGAN</div>
                 <div class="geo-result-placeholder">
@@ -10345,12 +10667,17 @@ function getGeoContentHTML() {
                     <div>Hasil akan muncul di sini...</div>
                 </div>
             </div>
-        </div>
-    `;
+        `;
     }
-
     else if (currentGeoModule === 'others') {
         return `
+            <div class="geo-card-header">
+                <div class="geo-card-icon">🧭</div>
+                <div class="geo-card-info">
+                    <div class="geo-card-title">Others</div>
+                    <div class="geo-card-formula">section • slope • point-to-line</div>
+                </div>
+            </div>
             <div class="geo-others-menu">
                 <div class="geo-other-option" onclick="showGeoSub('section')">
                     <h4>📐 Section Formula</h4>
@@ -14911,3 +15238,20 @@ function ccCombineMultiResults(baseResult, extraResult) {
     cc6Init();
   }
 })();
+
+// ==========================================
+// ✅ ANTI-BUG GLOBAL: TAB DELEGATION (backup semua fitur bertab)
+// ==========================================
+if (!window.__JARVIS_TAB_DELEGATION__) {
+    window.__JARVIS_TAB_DELEGATION__ = true;
+    document.addEventListener('click', function (e) {
+        const btn = (e.target.closest) ? e.target.closest('[data-tab]') : null;
+        if (!btn || btn.hasAttribute('onclick')) return; // kalau ada onclick inline, biarkan dia yang kerja
+        const tab = btn.dataset.tab;
+        if (btn.classList.contains('matrix-tab-btn')) { if (typeof switchMatrixTab === 'function') switchMatrixTab(tab); }
+        else if (btn.classList.contains('percent-tab-btn')) { if (typeof switchPercentTab === 'function') switchPercentTab(tab); }
+        else if (btn.classList.contains('trig-tab-btn')) { if (typeof switchTrigTab === 'function') switchTrigTab(tab); }
+        else if (btn.classList.contains('algebra-tab-btn')) { if (typeof switchAlgebraTab === 'function') switchAlgebraTab(tab); }
+        else if (btn.classList.contains('calc-tab-btn')) { if (typeof switchCalcTab === 'function') switchCalcTab(tab); }
+    });
+}

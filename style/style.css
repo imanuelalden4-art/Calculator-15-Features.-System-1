@@ -290,9 +290,7 @@ body { background: var(--bg-body); color: var(--text-primary); font-family: var(
 .icon-btn { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-secondary); width: 36px; height: 36px; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
 .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--text-primary); }
 
-/* ==========================================
-TOMBOL KEMBALI KE MENU (DIPERBAIKI - JARVIS STYLE)
-========================================== */
+
 .back-btn {
     background: var(--bg-input);
     border: 1px solid var(--border-subtle);
@@ -510,6 +508,7 @@ TOMBOL KEMBALI KE MENU (DIPERBAIKI - JARVIS STYLE)
 .chat-btn-icon:hover { background: var(--bg-hover); color: var(--text-primary); }
 .chat-btn-icon.listening { background: #ff4444; color: white; border-color: #ff4444; animation: pulse 1s infinite; }
 .hidden { display: none !important; }
+
 /* ==========================================
 3. PHYSICS & CHEMISTRY MODAL
 ========================================== */
@@ -723,7 +722,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
 8. ADVANCED CHEMISTRY TOOLS - GRID LAYOUTS
 ========================================== */
 
-/* Grid ke-4: 2 kolom sama rata (Stoichiometry & Limiting Reagent) */
+
 .chem-grid-4 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -737,7 +736,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     grid-column: span 1;
 }
 
-/* Grid ke-5: 40:60, kiri full height (Molarity & Ideal Gas) */
+
 .chem-grid-5 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1105,7 +1104,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* Grid ke-6: 3 kolom sama rata (pH Calculator, Reaction Rate, Empirical Formula) */
+
 .chem-grid-6 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1119,7 +1118,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     grid-column: span 1;
 }
 
-/* Responsive untuk Grid ke-6 */
+
 @media (max-width: 1100px) {
     .chem-grid-6 {
         grid-template-columns: 1fr;
@@ -1130,7 +1129,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
         grid-row: auto;
     }
 }
-/* Grid ke-7: 3 kolom sama rata (Thermochemistry, Electrochemistry, Buffer) */
+
 .chem-grid-7 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1155,9 +1154,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* ==========================================
-   PHYSICS DASHBOARD STYLES
-   ========================================== */
 .physics-header-banner {
     display: flex;
     align-items: center;
@@ -1431,9 +1427,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* ==========================================
-   HOTFIX: ATOM BUILDER LAYOUT
-   ========================================== */
 .chem-atom-builder-card {
     grid-column: 1 / -1;
     background: var(--bg-card);
@@ -1782,9 +1775,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* ==========================================
-   HOTFIX v3: TRUE 50:50 SYMMETRIC LAYOUT
-   ========================================== */
 .chem-calc-symmetric-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr) !important;
@@ -1794,7 +1784,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     align-items: stretch;
 }
 
-/* Force setiap card untuk ambil 100% width dari grid cell-nya */
 .chem-calc-symmetric-grid > .chem-calc-card {
     width: 100% !important;
     min-width: 0 !important;
@@ -1804,7 +1793,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     flex-direction: column;
 }
 
-/* Pastikan body dan result area stretch vertikal */
 .chem-calc-symmetric-grid .chem-calc-body {
     flex: 1;
     display: flex;
@@ -1816,25 +1804,19 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     min-height: 100px;
 }
 
-/* Input dan button harus full width */
 .chem-calc-symmetric-grid .chem-calc-input,
 .chem-calc-symmetric-grid .chem-calc-btn {
     width: 100%;
     box-sizing: border-box;
 }
 
-/* RESPONSIVE: Stack di mobile */
 @media (max-width: 900px) {
     .chem-calc-symmetric-grid {
         grid-template-columns: 1fr !important;
     }
 }
 
-/* ==========================================
-   HOTFIX v4: FULL WIDTH SYMMETRIC GRID
-   ========================================== */
 
-/* Pastikan grid calculator mengambil full width dari parent */
 .physics-calculator-grid .chem-calc-symmetric-grid,
 .chemistry-content .chem-calc-symmetric-grid {
     grid-column: 1 / -1 !important;
@@ -1842,26 +1824,20 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     max-width: 100% !important;
 }
 
-/* Pastikan parent grid juga full width */
 .physics-calculator-grid {
     width: 100% !important;
     max-width: 100% !important;
 }
 
-/* Content area harus full width */
 #chemistry-content {
     width: 100% !important;
 }
 
-/* Card harus stretch penuh */
 .chem-calc-symmetric-grid > .chem-calc-card {
     min-width: 0 !important;
     width: 100% !important;
 }
 
-/* ==========================================
-   HOTFIX: SAMAKAN WARNA TOMBOL KIMIA
-   ========================================== */
 .chem-calc-btn {
     width: 100%;
     padding: 10px;
@@ -2031,15 +2007,15 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     cursor: pointer;
     transition: all 0.3s;
     background: #fff;
-    color: #000; /* <--- TAMBAHKAN INI (Biar judul jadi hitam) */
+    color: #000; 
 }
 
 
 .geo-other-option:hover {
-    background: #ffffff; /* Tetap putih, tidak berubah jadi hitam */
-    color: #000000; /* Teks tetap hitam */
-    transform: translateY(-4px); /* Efek kartu naik ke atas tetap ada */
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Tambah bayangan halus biar makin elegan */
+    background: #ffffff; 
+    color: #000000; 
+    transform: translateY(-4px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
 }
 
 .geo-other-option h4 {
@@ -2091,9 +2067,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* ==========================================
-   GEOMETRY MODAL ANIMATIONS (SLOW & SMOOTH)
-   ========================================== */
 
 /* 1. Overlay Fade-In (1.2 detik) */
 @keyframes geoFadeIn {
@@ -2138,7 +2111,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     }
 }
 
-/* Terapkan ke elemen dengan durasi baru */
 .geo-modal { 
     animation: geoFadeIn 1.2s ease-out; 
 }
@@ -2147,7 +2119,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     animation: geoSwingDown 2.0s cubic-bezier(0.34, 1.56, 0.64, 1); 
 }
 
-/* Cards dengan delay yang juga diperlambat */
 .geo-modal-card {
     opacity: 0;
     animation: geoCardSlideUp 1.5s ease-out forwards;
@@ -2176,9 +2147,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     50% { transform: scale(1.08); }
 }
 
-/* ==========================================
-   GEOMETRY MODAL ANIMATIONS (SLOW & SMOOTH)
-   ========================================== */
 
 /* 1. Keyframes untuk Overlay Fade-In (1.2 detik) */
 @keyframes geoFadeIn {
@@ -2202,9 +2170,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* ==========================================
-   PENERAPAN ANIMASI KE ELEMENT
-   ========================================== */
 
 /* Animasi Overlay */
 #geometry-modal {
@@ -2232,9 +2197,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     animation-delay: 1.4s !important; 
 }
 
-/* ==========================================
-   GEOMETRY TAB TRANSITION ANIMATION
-   ========================================== */
 @keyframes geoTabFadeIn {
     0% {
         opacity: 0;
@@ -2264,7 +2226,7 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
 .result-panel.geo-3d-active .result-content,
 .result-panel.geo-3d-active .result-footer,
 .result-panel.geo-3d-active .step-by-step {
-    display: none !important; /* Sembunyikan teks hasil lama */
+    display: none !important; 
 }
 
 #geo-3d-viewport {
@@ -2291,9 +2253,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
     border: 1px solid #00ff88;
 }
 
-/* ==========================================
-   GEOMETRY 3D PANEL OVERRIDE
-   ========================================== */
 .result-panel.geo-3d-active {
     background: #000000 !important;
     color: #ffffff !important;
@@ -2336,9 +2295,6 @@ body.app-loaded .menu-card { animation: radialExpandSlow 1.4s cubic-bezier(0.16,
 }
 
 
-/* ==========================================
-HOTFIX: GEOMETRY RESULT TEXT COLOR OVERRIDE
-========================================== */
 .geo-result-box,
 .geo-result-box * {
     color: #000000 !important;
@@ -2368,9 +2324,6 @@ HOTFIX: GEOMETRY RESULT TEXT COLOR OVERRIDE
     color: #155724 !important;
 }
 
-/* ==========================================
-MIDPOINT ENHANCED VISUAL STYLES
-========================================== */
 .geo-midpoint-enhanced {
     padding: 8px 0;
 }
@@ -2417,7 +2370,6 @@ MIDPOINT ENHANCED VISUAL STYLES
     font-weight: 500;
 }
 
-/* DIMENSION SELECTOR */
 .geo-mid-dim-selector {
     margin-bottom: 24px;
 }
@@ -4337,11 +4289,6 @@ KALKULUS - DASHBOARD
     color: var(--text-secondary);
 }
 
-/* ==========================================
-MONOCHROME REDESIGN — OPERASI DASAR (KEYPAD)
-Inspirasi: Windows 11 Calculator, macOS Calculator,
-Braun ET66, Muji Calculator, Casio SL-310UC
-========================================== */
 
 /* === CALCULATOR BODY — White Card === */
 .calc-buttons-wrapper {
@@ -4357,7 +4304,6 @@ Braun ET66, Muji Calculator, Casio SL-310UC
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Hilangkan caption lama */
 .calc-buttons-wrapper::after {
   display: none;
 }
@@ -4535,9 +4481,7 @@ DISPLAY CALCULATOR (Result Panel Override)
   color: #1a1a1a;
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 1
-========================================== */
+
 .jarvis-cc-hidden {
   display: none !important;
 }
@@ -4741,9 +4685,6 @@ DISPLAY CALCULATOR (Result Panel Override)
   }
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 1
-========================================== */
 .jarvis-cc-hidden {
   display: none !important;
 }
@@ -4947,9 +4888,6 @@ DISPLAY CALCULATOR (Result Panel Override)
   }
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 2 (GEOMETRY & SCIENTIFIC)
-========================================== */
 .jarvis-cc-geo-result {
     display: flex;
     flex-direction: column;
@@ -5015,9 +4953,6 @@ DISPLAY CALCULATOR (Result Panel Override)
     margin-bottom: 8px;
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 3
-========================================== */
 .jarvis-cc-stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5083,9 +5018,6 @@ DISPLAY CALCULATOR (Result Panel Override)
   }
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 4
-========================================== */
 .jarvis-cc-context-badge {
     font-size: 10px;
     color: rgba(125, 249, 255, 0.85);
@@ -5143,10 +5075,6 @@ DISPLAY CALCULATOR (Result Panel Override)
     margin-top: 6px;
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 5B
-   VOICE INPUT
-========================================== */
 #jarvis-cc-mic {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -5192,10 +5120,6 @@ DISPLAY CALCULATOR (Result Panel Override)
     }
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 5C
-   SETTINGS, SYSTEM STATUS, THEME, RESET
-========================================== */
 :root {
     --jarvis-accent: #00e5ff;
     --jarvis-panel-bg: rgba(10, 10, 10, 0.94);
@@ -5422,10 +5346,6 @@ html[data-jarvis-theme="light"] .jarvis-cc-p5c-bar-btn {
     border-color: rgba(0, 0, 0, 0.12);
 }
 
-/* ==========================================
-   JARVIS COMMAND CENTER - PHASE 6
-   AI BRIDGE
-========================================== */
 #jarvis-cc-ai-btn {
     position: relative;
 }
@@ -5479,4 +5399,953 @@ html[data-jarvis-theme="light"] .jarvis-cc-p5c-bar-btn {
     33% { content: '..'; }
     66% { content: '...'; }
     100% { content: '.'; }
+}
+
+/* ============ PERSEN & PECAHAN — PHYSICS CARD LOOK ============ */
+#percent-content { background: transparent; border: none; padding: 0; display: block; }
+.percent-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.percent-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: percentScan 3.2s linear infinite;
+}
+@keyframes percentScan { 0% { left: -100%; } 100% { left: 100%; } }
+.percent-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.percent-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.percent-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.percent-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+.percent-tabs { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.percent-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 8px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+}
+.percent-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.percent-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+.percent-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: percentCardIn .45s ease-out;
+}
+@keyframes percentCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.percent-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.percent-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.percent-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.percent-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.percent-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+#percent-content .input-group { margin-bottom: 10px; gap: 4px; }
+#percent-content .input-group label { display: block; font-size: 11px; color: var(--text-secondary); font-weight: 500; text-transform: none; letter-spacing: 0; }
+#percent-content .input-group input,
+#percent-content .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+#percent-content .input-group input:focus,
+#percent-content .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+#percent-content .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+#percent-content .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+#percent-content .percent-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.7;
+}
+#percent-content .percent-example {
+    font-family: var(--font-mono); color: #c9c9c9;
+    background: rgba(170,68,255,0.08); border: 1px solid rgba(170,68,255,0.25);
+    padding: 1px 6px; border-radius: 4px;
+}
+@media (max-width: 600px) {
+    .percent-header-banner { flex-wrap: wrap; }
+    .percent-header-chip { margin-left: 0; width: 100%; text-align: center; }
+    .percent-tabs { grid-template-columns: 1fr; }
+}
+
+/* ==========================================
+   KPK / FPB — PHYSICS CARD LOOK
+   80% mirip screenshot fisika • 20% kreatif
+   ========================================== */
+.kpk-dashboard { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+/* ---------- HEADER BANNER ---------- */
+.kpk-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.kpk-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: kpkScan 3.2s linear infinite;
+}
+@keyframes kpkScan { 0% { left: -100%; } 100% { left: 100%; } }
+.kpk-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.kpk-header-info { flex: 1; min-width: 0; }
+.kpk-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.kpk-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.kpk-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- CARD (mirip phys-card) ---------- */
+.kpk-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: kpkCardIn .45s ease-out;
+}
+@keyframes kpkCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.kpk-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.kpk-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.kpk-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.kpk-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.kpk-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT & TOMBOL ---------- */
+.kpk-card .input-group input {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 6px; font-family: var(--font-mono); font-size: 13px;
+    transition: all .2s;
+}
+.kpk-card .input-group input:focus {
+    border-color: #aa44ff; background: var(--bg-hover);
+    box-shadow: 0 0 0 2px rgba(170,68,255,0.15); outline: none;
+}
+.kpk-card .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+.kpk-card .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+.kpk-card .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE + CHIP CONTOH INTERAKTIF (20% kreatif) ---------- */
+.kpk-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.8;
+}
+.kpk-example {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px;
+    color: #c9c9c9; background: rgba(170,68,255,0.08);
+    border: 1px solid rgba(170,68,255,0.25); border-radius: 4px;
+    padding: 2px 8px; margin: 2px 2px; cursor: pointer; transition: all .2s;
+}
+.kpk-example:hover { background: rgba(170,68,255,0.20); color: #ffffff; border-color: rgba(170,68,255,0.5); transform: translateY(-1px); }
+
+/* ---------- HEADER BANNER ---------- */
+.trig-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.trig-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: trigScan 3.2s linear infinite;
+}
+@keyframes trigScan { 0% { left: -100%; } 100% { left: 100%; } }
+.trig-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.trig-header-info { flex: 1; min-width: 0; }
+.trig-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.trig-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.trig-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- TABS (aktif = border putih, seperti card aktif di foto) ---------- */
+.trig-tabs { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.trig-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+    font-family: var(--font-primary);
+}
+.trig-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.trig-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+/* ---------- CARD (mirip phys-card) ---------- */
+.trig-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: trigCardIn .45s ease-out;
+}
+@keyframes trigCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.trig-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.trig-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.trig-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.trig-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.trig-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT & TOMBOL ---------- */
+#trig-content .input-group { margin-bottom: 10px; gap: 4px; }
+#trig-content .input-group label { display: block; font-size: 11px; color: var(--text-secondary); font-weight: 500; text-transform: none; letter-spacing: 0; }
+#trig-content .input-group input,
+#trig-content .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+#trig-content .input-group input:focus,
+#trig-content .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+#trig-content .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+#trig-content .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+#trig-content .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE & CONTOH ---------- */
+#trig-content .trig-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.8;
+}
+#trig-content .trig-example {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px;
+    color: #c9c9c9; background: rgba(170,68,255,0.08);
+    border: 1px solid rgba(170,68,255,0.25); border-radius: 4px;
+    padding: 1px 7px; margin: 2px 2px;
+}
+
+@media (max-width: 900px) { .trig-tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+    .trig-tabs { grid-template-columns: 1fr; }
+    .trig-header-banner { flex-wrap: wrap; }
+    .trig-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+.geo-dashboard { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+/* ---------- HEADER BANNER ---------- */
+.geo-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.geo-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: geoBannerScan 3.2s linear infinite;
+}
+@keyframes geoBannerScan { 0% { left: -100%; } 100% { left: 100%; } }
+.geo-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.geo-header-info { flex: 1; min-width: 0; }
+.geo-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.geo-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.geo-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- TABS MODULE (20% kreatif: pindah module tanpa modal) ---------- */
+.geo-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.geo-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+    font-family: var(--font-primary);
+}
+.geo-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.geo-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+/* ---------- CARD ---------- */
+.geo-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: geoCardIn .45s ease-out;
+}
+@keyframes geoCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.geo-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.geo-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.geo-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.geo-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT: override light → dark ---------- */
+.geo-dashboard .geo-input-group { margin-bottom: 12px; }
+.geo-dashboard .geo-input-group label {
+    color: var(--text-secondary) !important;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+.geo-dashboard .geo-input-group input,
+.geo-dashboard .geo-input-group select,
+.geo-dashboard .geo-input {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    border-radius: 6px; padding: 9px 10px;
+    font-family: var(--font-mono); font-size: 13px; transition: all .2s;
+}
+.geo-dashboard .geo-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.geo-dashboard .geo-input:focus { border-color: #aa44ff !important; box-shadow: 0 0 0 2px rgba(170,68,255,0.15); outline: none; }
+
+/* ---------- TOMBOL HITUNG ---------- */
+.geo-dashboard .geo-calculate-btn {
+    width: 100%; padding: 12px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%) !important;
+    color: #ffffff !important; border: none !important; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+.geo-dashboard .geo-calculate-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+
+/* ---------- RESULT BOX: struk terang (teks hitam dari engine) ---------- */
+.geo-dashboard .geo-result-box {
+    background: #f5f5f5 !important;
+    border: 1px solid #d0d0d0 !important;
+    border-radius: 8px; margin-top: 14px;
+}
+
+/* ---------- MIDPOINT OVERRIDES ---------- */
+.geo-dashboard .geo-mid-dim-label { color: var(--text-secondary) !important; }
+.geo-dashboard .geo-mid-dim-btn { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: 10px; }
+.geo-dashboard .geo-mid-dim-btn:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.geo-dashboard .geo-mid-dim-btn.active { background: #ffffff; color: #050505; border-color: #ffffff; }
+.geo-dashboard .geo-mid-coord-pair { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; }
+.geo-dashboard .geo-mid-coord-header { color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; }
+.geo-dashboard .geo-mid-input-cell label { color: var(--text-secondary) !important; }
+.geo-dashboard .geo-mid-input { background: var(--bg-card) !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; }
+.geo-dashboard .geo-mid-n-selector { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; }
+.geo-dashboard .geo-mid-n-label { color: var(--text-secondary) !important; }
+
+/* ---------- OTHERS OVERRIDES ---------- */
+.geo-dashboard .geo-others-menu { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.geo-dashboard .geo-other-option { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary) !important; }
+.geo-dashboard .geo-other-option h4 { color: var(--text-primary) !important; }
+.geo-dashboard .geo-other-option p { color: var(--text-muted) !important; }
+.geo-dashboard .geo-other-option:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.geo-dashboard #geo-sub-content h3 { color: var(--text-primary) !important; }
+.geo-dashboard #geo-sub-content div[style*="background:#f5f5f5"] { background: var(--bg-card) !important; border: 1px solid var(--border-subtle) !important; }
+.geo-dashboard #geo-sub-content div[style*="background:#f5f5f5"] strong { color: var(--text-primary) !important; }
+
+@media (max-width: 900px) {
+    .geo-tabs { grid-template-columns: 1fr; }
+    .geo-dashboard .geo-others-menu { grid-template-columns: 1fr; }
+    .geo-header-banner { flex-wrap: wrap; }
+    .geo-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+
+/* ---------- HEADER BANNER ---------- */
+.conv-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.conv-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: convScan 3.2s linear infinite;
+}
+@keyframes convScan { 0% { left: -100%; } 100% { left: 100%; } }
+.conv-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.conv-header-info { flex: 1; min-width: 0; }
+.conv-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.conv-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.conv-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- KATEGORI (aktif = border putih, seperti card aktif di foto) ---------- */
+.converter-cat-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; transition: all .2s ease;
+}
+.converter-cat-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.converter-cat-btn.active {
+    background: var(--bg-input); border-color: #ffffff; color: var(--text-primary);
+    box-shadow: 0 0 12px rgba(255,255,255,0.15);
+}
+
+/* ---------- CARD KONVERTER ---------- */
+.conv-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: convCardIn .45s ease-out;
+}
+@keyframes convCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.conv-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.conv-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.conv-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.conv-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- FORM: input monospace gelap ---------- */
+.converter-field label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+.converter-select,
+.converter-input {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 6px; color: var(--text-primary);
+    font-family: var(--font-mono); font-size: 13px; transition: all .2s;
+}
+.converter-select:focus,
+.converter-input:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+.converter-swap {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: #c98bff; border-radius: 10px; transition: all .2s;
+}
+.converter-swap:hover { background: var(--text-primary); color: var(--bg-body); border-color: var(--text-primary); transform: rotate(180deg); }
+
+/* ---------- TOMBOL UTAMA: gradasi putih→ungu ---------- */
+.converter-dashboard .btn-calc {
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+.converter-dashboard .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+.converter-dashboard .btn-calc:active { transform: translateY(0); }
+
+@media (max-width: 600px) {
+    .conv-header-banner { flex-wrap: wrap; }
+    .conv-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+.flat-dashboard { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+/* ---------- HEADER BANNER ---------- */
+.flat-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.flat-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: flatScan 3.2s linear infinite;
+}
+@keyframes flatScan { 0% { left: -100%; } 100% { left: 100%; } }
+.flat-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.flat-header-info { flex: 1; min-width: 0; }
+.flat-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.flat-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.flat-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- CARD ---------- */
+.flat-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: flatCardIn .45s ease-out;
+}
+@keyframes flatCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.flat-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.flat-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.flat-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.flat-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- CHIP PEMILIH BANGUN (20% kreatif) ---------- */
+.flat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.flat-chip {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 999px;
+    padding: 5px 10px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all .2s; font-family: var(--font-primary);
+}
+.flat-chip:hover { border-color: var(--text-muted); color: var(--text-primary); transform: translateY(-1px); }
+.flat-chip.active { background: #ffffff; color: #050505; border-color: #ffffff; }
+
+/* ---------- INPUT ---------- */
+.flat-dashboard .input-group { margin-bottom: 10px; gap: 4px; }
+.flat-dashboard .input-group label {
+    display: block; font-size: 11px; color: var(--text-secondary);
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+.flat-dashboard .input-group input,
+.flat-dashboard .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+.flat-dashboard .input-group input:focus,
+.flat-dashboard .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+
+/* ---------- TOMBOL: gradasi putih→ungu ---------- */
+.flat-dashboard .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+.flat-dashboard .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+.flat-dashboard .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE ---------- */
+.flat-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .flat-header-banner { flex-wrap: wrap; }
+    .flat-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+.space-dashboard { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+/* ---------- HEADER BANNER ---------- */
+.space-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.space-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: spaceScan 3.2s linear infinite;
+}
+@keyframes spaceScan { 0% { left: -100%; } 100% { left: 100%; } }
+.space-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.space-header-info { flex: 1; min-width: 0; }
+.space-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.space-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.space-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- CARD ---------- */
+.space-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: spaceCardIn .45s ease-out;
+}
+@keyframes spaceCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.space-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.space-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.space-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.space-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- CHIP PEMILIH BANGUN (20% kreatif) ---------- */
+.space-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.space-chip {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 999px;
+    padding: 5px 10px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all .2s; font-family: var(--font-primary);
+}
+.space-chip:hover { border-color: var(--text-muted); color: var(--text-primary); transform: translateY(-1px); }
+.space-chip.active { background: #ffffff; color: #050505; border-color: #ffffff; }
+
+/* ---------- INPUT ---------- */
+.space-dashboard .input-group { margin-bottom: 10px; gap: 4px; }
+.space-dashboard .input-group label {
+    display: block; font-size: 11px; color: var(--text-secondary);
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+.space-dashboard .input-group input,
+.space-dashboard .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+.space-dashboard .input-group input:focus,
+.space-dashboard .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+
+/* ---------- TOMBOL: gradasi putih→ungu ---------- */
+.space-dashboard .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+.space-dashboard .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+.space-dashboard .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE ---------- */
+.space-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .space-header-banner { flex-wrap: wrap; }
+    .space-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+
+/* ---------- HEADER BANNER ---------- */
+.alg-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.alg-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: algScan 3.2s linear infinite;
+}
+@keyframes algScan { 0% { left: -100%; } 100% { left: 100%; } }
+.alg-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.alg-header-info { flex: 1; min-width: 0; }
+.alg-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.alg-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.alg-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- TABS (aktif = border putih, seperti card aktif di foto) ---------- */
+.algebra-tabs { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.algebra-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+    font-family: var(--font-primary);
+}
+.algebra-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.algebra-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+/* ---------- CARD (mirip phys-card) ---------- */
+.algebra-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: algCardIn .45s ease-out;
+}
+@keyframes algCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.algebra-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.algebra-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.algebra-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.algebra-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.algebra-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT & TOMBOL ---------- */
+#algebra-content .input-group { margin-bottom: 10px; gap: 4px; }
+#algebra-content .input-group label {
+    display: block; font-size: 11px; color: var(--text-secondary);
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+#algebra-content .input-group input,
+#algebra-content .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+#algebra-content .input-group input:focus,
+#algebra-content .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+#algebra-content .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+#algebra-content .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+#algebra-content .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE & CONTOH ---------- */
+#algebra-content .algebra-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.8;
+}
+#algebra-content .algebra-example {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px;
+    color: #c9c9c9; background: rgba(170,68,255,0.08);
+    border: 1px solid rgba(170,68,255,0.25); border-radius: 4px;
+    padding: 1px 7px; margin: 2px 2px;
+}
+
+@media (max-width: 900px) { .algebra-tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+    .algebra-tabs { grid-template-columns: 1fr; }
+    .alg-header-banner { flex-wrap: wrap; }
+    .alg-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+
+/* ---------- HEADER BANNER ---------- */
+.mtx-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.mtx-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: mtxScan 3.2s linear infinite;
+}
+@keyframes mtxScan { 0% { left: -100%; } 100% { left: 100%; } }
+.mtx-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 18px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.mtx-header-info { flex: 1; min-width: 0; }
+.mtx-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.mtx-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.mtx-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- TABS (aktif = border putih, seperti card aktif di foto) ---------- */
+.matrix-tabs { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.matrix-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+    font-family: var(--font-primary);
+}
+.matrix-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.matrix-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+/* ---------- CARD (mirip phys-card) ---------- */
+.mtx-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: mtxCardIn .45s ease-out;
+}
+@keyframes mtxCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.mtx-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.mtx-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.mtx-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.mtx-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.mtx-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT & TOMBOL ---------- */
+#matrix-content .input-group { margin-bottom: 10px; gap: 4px; }
+#matrix-content .input-group label {
+    display: block; font-size: 11px; color: var(--text-secondary);
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+#matrix-content .input-group input,
+#matrix-content .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+#matrix-content .matrix-textarea {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 6px; color: var(--text-primary);
+}
+#matrix-content .input-group input:focus,
+#matrix-content .input-group select:focus,
+#matrix-content .matrix-textarea:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+#matrix-content .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+#matrix-content .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+#matrix-content .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE & CONTOH ---------- */
+#matrix-content .matrix-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.8;
+}
+#matrix-content .matrix-example {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px;
+    color: #c9c9c9; background: rgba(170,68,255,0.08);
+    border: 1px solid rgba(170,68,255,0.25); border-radius: 4px;
+    padding: 1px 7px; margin: 2px 2px;
+}
+
+@media (max-width: 900px) { .matrix-tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+    .matrix-tabs { grid-template-columns: 1fr; }
+    .mtx-header-banner { flex-wrap: wrap; }
+    .mtx-header-chip { margin-left: 0; width: 100%; text-align: center; }
+}
+
+/* ==========================================
+   KALKULUS — PHYSICS CARD LOOK
+   80% mirip screenshot fisika • 20% kreatif
+   ========================================== */
+
+/* ---------- HEADER BANNER ---------- */
+.clc-header-banner {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(170,68,255,0.10), rgba(68,136,255,0.08));
+    border: 1px solid rgba(170,68,255,0.30); border-radius: 12px;
+    position: relative; overflow: hidden;
+}
+.clc-header-banner::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(170,68,255,0.6), transparent);
+    animation: clcScan 3.2s linear infinite;
+}
+@keyframes clcScan { 0% { left: -100%; } 100% { left: 100%; } }
+.clc-header-icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(170,68,255,0.15); color: #c98bff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    filter: drop-shadow(0 0 12px rgba(170,68,255,0.45));
+}
+.clc-header-info { flex: 1; min-width: 0; }
+.clc-header-title { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text-primary); }
+.clc-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.clc-header-chip {
+    margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #c98bff;
+    background: rgba(170,68,255,0.10); border: 1px solid rgba(170,68,255,0.35);
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+}
+
+/* ---------- TABS (aktif = border putih, seperti card aktif di foto) ---------- */
+.calc-tabs { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.calc-tab-btn {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); border-radius: 10px; padding: 12px 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+    font-family: var(--font-primary);
+}
+.calc-tab-btn:hover { background: var(--bg-input); color: var(--text-primary); border-color: var(--text-muted); transform: translateY(-1px); }
+.calc-tab-btn.active { background: var(--bg-input); border-color: #ffffff; color: var(--text-primary); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+/* ---------- CARD (mirip phys-card) ---------- */
+.clc-card {
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 16px; transition: all .2s ease;
+    animation: clcCardIn .45s ease-out;
+}
+@keyframes clcCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.clc-card:hover { border-color: #aa44ff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.clc-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.clc-card-icon { font-size: 26px; filter: drop-shadow(0 0 8px rgba(170,68,255,.35)); }
+.clc-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.clc-card-formula { font-size: 11px; color: #c98bff; font-family: var(--font-mono); margin-top: 2px; }
+
+/* ---------- INPUT & TOMBOL ---------- */
+#calc-content .input-group { margin-bottom: 10px; gap: 4px; }
+#calc-content .input-group label {
+    display: block; font-size: 11px; color: var(--text-secondary);
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+#calc-content .input-group input,
+#calc-content .input-group select {
+    width: 100%; padding: 9px 10px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);
+    transition: all .2s; outline: none;
+}
+#calc-content .input-group input:focus,
+#calc-content .input-group select:focus { border-color: #aa44ff; background: var(--bg-hover); box-shadow: 0 0 0 2px rgba(170,68,255,0.15); }
+#calc-content .btn-calc {
+    width: 100%; padding: 11px; margin-top: 6px;
+    background: linear-gradient(90deg, #ffffff 0%, #aa44ff 100%);
+    color: #ffffff; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: all .2s;
+}
+#calc-content .btn-calc:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(170,68,255,0.35); filter: brightness(1.05); }
+#calc-content .btn-calc:active { transform: translateY(0); }
+
+/* ---------- NOTE & CONTOH ---------- */
+#calc-content .calc-note {
+    margin-top: 12px; padding: 10px 12px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 6px;
+    font-size: 11px; color: var(--text-secondary); line-height: 1.8;
+}
+#calc-content .calc-example {
+    display: inline-block; font-family: var(--font-mono); font-size: 11px;
+    color: #c9c9c9; background: rgba(170,68,255,0.08);
+    border: 1px solid rgba(170,68,255,0.25); border-radius: 4px;
+    padding: 1px 7px; margin: 2px 2px;
+}
+
+@media (max-width: 900px) { .calc-tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+    .calc-tabs { grid-template-columns: 1fr; }
+    .clc-header-banner { flex-wrap: wrap; }
+    .clc-header-chip { margin-left: 0; width: 100%; text-align: center; }
 }
